@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Druckkarte · Vasco &amp; Viktoria</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Druckkarte A6 quer (148 × 105 mm).
+  Parameter:
+    ?variante=motiv    Higgsfield-Motiv als Bildstreifen + Wachssiegel (Standard)
+    ?variante=schlicht ohne Foto, nur Linien – am günstigsten zu drucken
+    &bogen=a4          zwei Karten auf einem A4-Blatt mit Schnittmarken
+  Drucken: Browser → Drucken → „Tatsächliche Größe / 100 %“, Ränder: keine.
+-->
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{--ink:#2e3229;--soft:#5e6257;--sage:#8ea489;--sage-deep:#5b6e56;--gold:#b48f55;--paper:#faf6ee}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#ddd6c8}
+  body{font-family:'Jost',sans-serif;font-weight:300;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+  .a6 .sheet{width:148mm;height:105mm}
+  .a4 .sheet{width:210mm;height:297mm;position:relative;background:#fff}
+  .card{width:148mm;height:105mm;background:var(--paper);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .a4 .card{outline:.2mm dashed rgba(0,0,0,.08)}
+  .strip{height:27mm;background:url(assets/druck-streifen.jpg) center/cover;position:relative;flex:none}
+  .strip::after{content:'';position:absolute;inset:auto 0 0 0;height:6mm;background:linear-gradient(transparent,var(--paper))}
+  .seal{position:absolute;left:50%;top:27mm;width:17mm;transform:translate(-50%,-55%);z-index:2;filter:drop-shadow(0 .8mm 1mm rgba(70,10,12,.3))}
+  .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4mm 12mm 6mm}
+  .motiv .body{padding-top:9mm}
+  .kicker{font-size:6.4pt;letter-spacing:.42em;text-transform:uppercase;color:var(--sage-deep)}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:27pt;line-height:1;margin:2.2mm 0 2.4mm}
+  h1 i{color:var(--gold);font-size:.75em;margin:0 .12em}
+  .date{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13pt;color:var(--ink)}
+  .rule{width:22mm;height:.25mm;background:var(--gold);margin:3mm auto}
+  .info{font-size:7.6pt;line-height:1.55;color:var(--soft)}
+  .info strong{font-weight:400;color:var(--ink)}
+  .foot{position:absolute;left:0;right:0;bottom:4.2mm;text-align:center;font-size:6.2pt;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+  .draft{position:absolute;top:3mm;right:4mm;font-size:5.6pt;letter-spacing:.2em;text-transform:uppercase;color:#8f1d22;opacity:.75;z-index:3}
+  /* schlicht */
+  .schlicht .card{border:0}
+  .schlicht .frame{position:absolute;inset:5mm;border:.3mm solid var(--sage);pointer-events:none}
+  .schlicht .frame::after{content:'';position:absolute;inset:1mm;border:.15mm solid rgba(142,164,137,.6)}
+  .rings{width:14mm;height:8mm;margin:0 auto 2mm;display:block}
+  .schlicht .body{padding:8mm 14mm 10mm}
+  .schlicht .foot{bottom:9mm}
+  .schlicht .draft{top:1.4mm;right:6mm}
+  /* Schnittmarken A4 */
+  .marks i{position:absolute;background:#999}
+  @page{margin:0}
+  @media screen{body{padding:10mm;display:flex;justify-content:center}.sheet{box-shadow:0 2mm 8mm rgba(0,0,0,.15)}}
+  @media print{html,body{background:none}}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+
+<template id="tpl">
+  <article class="card">
+    <span class="draft" hidden>Entwurf</span>
+    <div class="strip" data-motiv></div>
+    <img class="seal" src="assets/siegel-vv.webp" alt="" data-motiv>
+    <div class="frame" data-schlicht></div>
+    <div class="body">
+      <svg class="rings" viewBox="0 0 56 32" data-schlicht aria-hidden="true"><circle cx="21" cy="16" r="11" fill="none" stroke="#b48f55" stroke-width="1.3"/><circle cx="35" cy="16" r="11" fill="none" stroke="#b48f55" stroke-width="1.3"/></svg>
+      <div class="kicker">Wir sagen Ja</div>
+      <h1>Vasco<i>&amp;</i>Viktoria</h1>
+      <div class="date">Freitag, 12. Februar 2027 · 11:15 Uhr</div>
+      <div class="rule"></div>
+      <div class="info">
+        <strong>Standesamtliche Trauung</strong>, anschließend Sektempfang<br>
+        <span data-ort>Ort und Adresse geben wir noch bekannt</span><br>
+        Wir freuen uns über eure Rückmeldung bis <span data-bis>10. Januar 2027</span>.
+      </div>
+    </div>
+    <div class="foot" data-link>Alle Details folgen mit dem Einladungslink</div>
+  </article>
+</template>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  const q = new URLSearchParams(location.search);
+  const variante = q.get('variante') === 'schlicht' ? 'schlicht' : 'motiv';
+  const a4 = q.get('bogen') === 'a4';
+  document.documentElement.className = (a4 ? 'a4' : 'a6') + ' ' + variante;
+  const C = window.HOCHZEIT || {}, ort = C.ort || {}, rs = C.rueckmeldung || {};
+  const style = document.createElement('style');
+  style.textContent = `@page{size:${a4 ? '210mm 297mm' : '148mm 105mm'};margin:0}`;
+  document.head.appendChild(style);
+
+  const sheet = document.getElementById('sheet'), tpl = document.getElementById('tpl');
+  for (let i = 0; i < (a4 ? 2 : 1); i++){
+    const card = tpl.content.firstElementChild.cloneNode(true);
+    card.querySelectorAll(variante === 'motiv' ? '[data-schlicht]' : '[data-motiv]').forEach(el => el.remove());
+    if (ort.name || ort.adresse) card.querySelector('[data-ort]').textContent = [ort.name, ort.adresse].filter(Boolean).join(' · ');
+    else card.querySelector('.draft').hidden = false;
+    if (rs.bis) card.querySelector('[data-bis]').textContent = rs.bis;
+    if (C.link) card.querySelector('[data-link]').textContent = C.link.replace(/^https?:\/\//, '');
+    sheet.appendChild(card);
+  }
+  if (a4){
+    // Schnittmarken an den Kartenecken (Karten mittig, 148 × 210 mm Block)
+    const m = document.createElement('div'); m.className = 'marks';
+    const x0 = (210 - 148) / 2, x1 = x0 + 148, ys = [(297 - 210) / 2, 297 / 2, (297 + 210) / 2];
+    const add = (l, t, w, h) => { const i = document.createElement('i'); Object.assign(i.style, {left:l+'mm', top:t+'mm', width:w+'mm', height:h+'mm'}); m.appendChild(i); };
+    ys.forEach(y => { add(x0 - 8, y, 5, .2); add(x1 + 3, y, 5, .2); });
+    [x0, x1].forEach(x => { add(x, ys[0] - 8, .2, 5); add(x, ys[2] + 3, .2, 5); });
+    sheet.appendChild(m);
+  }
+})();
+</script>
+</body>
+</html>

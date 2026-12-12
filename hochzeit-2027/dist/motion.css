@@ -1,0 +1,24 @@
+/* ─── Interaktive Ebene: Band & Wachssiegel ─────────────── */
+#ribbon{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero-photo,.hero-veil{z-index:-1}
+#heroRibbon{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+
+/* Siegel – zwei Hälften mit gezackter Bruchkante */
+.seal{position:absolute;left:50%;top:50%;width:clamp(140px,21vmin,230px);aspect-ratio:1/1.02;transform:translate(-50%,-50%);z-index:6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.seal-half{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform,opacity;filter:drop-shadow(0 12px 16px rgba(70,10,12,.28)) drop-shadow(0 2px 3px rgba(70,10,12,.35))}
+.seal-l{clip-path:polygon(0 0,50.5% 0,47% 17%,53.5% 33%,45.5% 51%,54% 67%,47.5% 84%,51% 100%,0 100%)}
+.seal-r{clip-path:polygon(50% 0,100% 0,100% 100%,50.5% 100%,47% 84%,53.5% 67%,45% 51%,53% 33%,46.5% 17%)}
+.seal-shadow{position:absolute;left:8%;right:8%;bottom:-6%;height:22%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(60,30,20,.28),rgba(60,30,20,0) 70%);filter:blur(4px)}
+.seal.idle .seal-half{animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.025)}}
+.seal:hover .seal-half{filter:drop-shadow(0 16px 22px rgba(70,10,12,.34)) drop-shadow(0 2px 3px rgba(70,10,12,.35))}
+
+/* Animierte Textstufen im Hero werden per JS gesteuert */
+.reveal-step{opacity:0;will-change:opacity,transform}
+
+/* Reduzierte Bewegung: geöffneter Zustand ohne Scroll-Bühne */
+.reduce .hero{height:100vh;height:100svh}
+.reduce .seal{display:none}
+.reduce .reveal-step{opacity:1}
+.reduce .lk-fill{clip-path:none}
+.reduce .scroll-hint{display:none}

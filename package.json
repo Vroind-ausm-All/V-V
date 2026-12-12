@@ -1,0 +1,12 @@
+{
+  "name": "hochzeit-vasco-viktoria",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve hochzeit-2027/dist -l 8080",
+    "pdf": "node tools/build-pdfs.mjs"
+  },
+  "devDependencies": {
+    "marked": "^15.0.0"
+  }
+}
