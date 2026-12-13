@@ -31,6 +31,11 @@
   });
   $('#gcal').href = 'https://calendar.google.com/calendar/render?' + gq.toString();
 
+  /* In eingebetteten Ansichten (z. B. geteilter Vorschaulink) sind Downloads
+     und das Teilen-Menü gesperrt → dort nur Google Kalender anbieten. */
+  const embedded = (() => { try { return window.top !== window; } catch(_){ return true; } })();
+  if (embedded) $$('[data-dl]').forEach(a => a.remove());
+
   /* ── Navigation ── */
   const burger = $('#burger'), nav = $('#nav');
   burger.addEventListener('click', () => {
@@ -122,7 +127,7 @@
     const actions = [];
     if (rs.whatsapp) actions.push(`<a class="btn btn-ghost" href="https://wa.me/${encodeURIComponent(rs.whatsapp)}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><span>Per WhatsApp senden</span></a>`);
     if (rs.email) actions.push(`<a class="btn btn-ghost" href="mailto:${encodeURIComponent(rs.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}"><span>Per E-Mail senden</span></a>`);
-    if (navigator.share) actions.push('<button type="button" class="btn btn-ghost" id="rsvp-share"><span>Teilen …</span></button>');
+    if (navigator.share && !embedded) actions.push('<button type="button" class="btn btn-ghost" id="rsvp-share"><span>Teilen …</span></button>');
     actions.push('<button type="button" class="btn btn-ghost" id="rsvp-copy"><span>Text kopieren</span></button>');
 
     const head = kommt === 'ja'
