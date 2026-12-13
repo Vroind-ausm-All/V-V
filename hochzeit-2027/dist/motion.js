@@ -1,9 +1,12 @@
 /* Der Brief
    Ein Higgsfield-Film (Seedance 2.0): das V&V-Siegel schmilzt, das Band löst
-   sich, die Klappe öffnet sich und eine leere Karte gleitet heraus.
+   sich, die Klappe öffnet sich.
    Der Film wird nicht abgespielt, sondern Bild für Bild der Scrollposition
-   (oder dem Wischen) zugeordnet. Am Ende hebt sich die echte Einladungskarte
-   aus der Karte im Film und legt sich in die Bildmitte. */
+   (oder dem Wischen) zugeordnet. Er endet, sobald die Klappe offen ist.
+   Dann übernimmt ein Higgsfield-Standbild des leeren Umschlags, darüber als
+   eigene Ebene die Vorderseite mit dem Siegel: Die echte Einladungskarte
+   gleitet dazwischen aus der Tasche, hebt sich heraus und legt sich in die
+   Bildmitte. */
 (function(){
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,12 +20,17 @@
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const span = (a, b, v) => clamp((v - a) / (b - a));
 
-  /* Zwei Fassungen: quer und hoch. Lage der Karte im letzten Bild
-     als Anteil der Bildbreite/-höhe (x, y, Breite, Höhe). */
+  /* Zwei Fassungen: quer und hoch. Alle Lagen als Anteil der Bildbreite/-höhe.
+     stop: Filmsekunde, in der die Klappe offen ist und die Karte noch im Umschlag liegt.
+     card: Lage der Karte im Film in genau diesem Bild (x, y, Breite, Höhe).
+     lip:  tiefste Stelle der Taschenkante über den Kartenrändern – erst darüber
+           ist die Karte ganz aus dem Umschlag. */
   const CUTS = {
-    quer: { src: 'assets/brief-quer', poster: 'assets/brief-quer.webp', end: 'assets/brief-quer-offen.webp', w: 1920, h: 1080, card: [.330, .195, .385, .400] },
-    hoch: { src: 'assets/brief-hoch', poster: 'assets/brief-hoch.webp', end: 'assets/brief-hoch-offen.webp', w: 1080, h: 1920, card: [.160, .175, .680, .330] }
+    quer: { src: 'assets/brief-quer', poster: 'assets/brief-quer.webp', name: 'quer', w: 1920, h: 1080, stop: 6.0, card: [.2984, .2546, .3970, .4130], lip: .498 },
+    hoch: { src: 'assets/brief-hoch', poster: 'assets/brief-hoch.webp', name: 'hoch', w: 1080, h: 1920, stop: 6.0, card: [.1600, .4115, .6800, .2700], lip: .387 }
   };
+  const plate = document.getElementById('leer');
+  const pocket = document.getElementById('tasche');
   // H.264 für Safari & Co., sonst VP9 (z. B. Chromium ohne H.264)
   const ext = film.canPlayType('video/mp4; codecs="avc1.640028"') ? '.mp4' : '.webm';
   let cut = null;
@@ -30,7 +38,9 @@
     const next = innerWidth / innerHeight < .8 ? CUTS.hoch : CUTS.quer;
     if (next === cut) return;
     cut = next;
-    film.poster = reduce ? cut.end : cut.poster;
+    plate.src = `assets/brief-${cut.name}-leer.webp`;
+    pocket.src = `assets/brief-${cut.name}-tasche.webp`;
+    film.poster = reduce ? plate.src : cut.poster;
     if (!reduce) load(cut);
   }
   /* Den Film ganz laden und als Blob abspielen: so lässt er sich auf jedem
@@ -44,14 +54,14 @@
       .catch(() => { if (cut === c){ film.src = want; film.load(); } });
   }
 
-  /* Wo liegt die Karte des Films auf dem Bildschirm? (object-fit: cover) */
-  function filmCardRect(){
+  /* Bildanteile → Bildschirmpunkte (object-fit: cover) */
+  function toScreen([x, y, w, h]){
     const vw = innerWidth, vh = innerHeight;
     const s = Math.max(vw / cut.w, vh / cut.h);
     const dw = cut.w * s, dh = cut.h * s, ox = (vw - dw) / 2, oy = (vh - dh) / 2;
-    const [x, y, w, h] = cut.card;
     return { x: ox + x * dw, y: oy + y * dh, w: w * dw, h: h * dh };
   }
+  const mix = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, w: a.w + (b.w - a.w) * t, h: a.h + (b.h - a.h) * t });
 
   /* Scroll → Fortschritt; weich nachgeführt für ruhige Bewegung */
   let target = 0, shown = 0, seeking = false;
@@ -69,29 +79,41 @@
   film.addEventListener('seeked', () => { seeking = false; });
   film.addEventListener('loadedmetadata', () => { seeking = false; film.pause(); });
 
+  /* Ablauf
+     0   – .50  Film: Siegel schmilzt, Band löst sich, Klappe öffnet sich
+     .48 – .52  Übergang auf das Standbild des leeren Umschlags; die echte
+                Karte liegt genau dort, wo die Karte im Film lag
+     .52 – .73  die Karte gleitet aus der Tasche nach oben – hinter der
+                Vorderseite und dem Siegel
+     .73 – .95  frei vom Umschlag kommt sie nach vorn in die Bildmitte */
   function render(p){
-    // 0 – .70: Film · .70 – 1: Karte steigt heraus
-    const f = reduce ? 1 : span(0, .70, p);
-    if (!reduce && film.duration) seek(f * (film.duration - .04));
+    if (!reduce && film.duration) seek(span(0, .50, p) * Math.min(cut.stop, film.duration - .04));
+    const swap = reduce ? 1 : span(.48, .52, p);
+    plate.style.opacity = swap;
+    // die Vorderseite steht sofort: die Karte darf nie durch sie hindurchscheinen
+    pocket.style.opacity = Math.min(1, swap * 5);
 
-    const c = ease(span(.66, .96, p));
+    const [cx, cy, cw, ch] = cut.card;
+    const inside = toScreen(cut.card);
+    const out = toScreen([cx, cut.lip - ch - .012, cw, ch]);
     const fin = Math.min(720, innerWidth * .88, innerHeight * .64 * 1.42);
-    const from = filmCardRect();
-    const to = { w: fin, h: fin / 1.42 };
-    to.x = (innerWidth - to.w) / 2; to.y = (innerHeight - to.h) / 2;
-    // die Karte wächst aus der Karte im Film
-    const w = from.w + (to.w - from.w) * c;
-    const h = from.h + (to.h - from.h) * c;
-    const x = from.x + (to.x - from.x) * c;
-    const y = from.y + (to.y - from.y) * c - Math.sin(c * Math.PI) * innerHeight * .06;
-    card.style.width = to.w + 'px';
-    card.style.height = to.h + 'px';
-    card.style.transform = `translate(${x}px, ${y}px) scale(${w / to.w}, ${h / to.h})`;
-    const appear = reduce ? 1 : span(.64, .72, p);
-    card.style.opacity = appear;
-    card.style.setProperty('--ink', reduce ? 1 : span(.78, .96, p));
-    card.style.boxShadow = `0 ${4 + 36 * c}px ${10 + 70 * c}px rgba(60,48,30,${.08 + .16 * c})`;
-    shade.style.opacity = reduce ? .35 : .45 * c;
+    const center = { w: fin, h: fin / 1.42 };
+    center.x = (innerWidth - center.w) / 2; center.y = (innerHeight - center.h) / 2;
+
+    const rise = reduce ? 1 : ease(span(.52, .73, p));
+    const come = reduce ? 1 : ease(span(.73, .95, p));
+    const r = come > 0 ? mix(out, center, come) : mix(inside, out, rise);
+    if (come > 0) r.y -= Math.sin(come * Math.PI) * innerHeight * .04;
+    card.classList.toggle('front', reduce || come > 0);
+
+    card.style.width = center.w + 'px';
+    card.style.height = center.h + 'px';
+    card.style.transform = `translate(${r.x}px, ${r.y}px) scale(${r.w / center.w}, ${r.h / center.h})`;
+    card.style.opacity = swap;
+    card.style.setProperty('--ink', reduce ? 1 : span(.84, .97, p));
+    const lift = Math.max(rise * .35, come);
+    card.style.boxShadow = `0 ${2 + 38 * lift}px ${6 + 74 * lift}px rgba(60,48,30,${.06 + .18 * lift})`;
+    shade.style.opacity = reduce ? .35 : .45 * come;
     hint.style.opacity = reduce ? 0 : 1 - span(.0, .05, p);
   }
 

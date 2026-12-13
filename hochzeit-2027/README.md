@@ -3,7 +3,7 @@
 Online-Einladung und Druckkarten für die standesamtliche Trauung am Freitag, 12. Februar 2027, 11:15–12:00 Uhr, mit anschließendem Sektempfang.
 Standesamt · Eberhardstraße 6 | 70173 Stuttgart.
 
-Die Einladung kommt als Brief: Beim Scrollen schmilzt das V&V-Wachssiegel, der Brief öffnet sich und die Karte gleitet heraus. Bilder und Film stammen aus Higgsfield (Seedance 2.0), siehe `../higgsfield-gestaltung.md`.
+Die Einladung kommt als Brief: Beim Scrollen schmilzt das V&V-Wachssiegel, der Brief öffnet sich und die Einladungskarte gleitet aus der Tasche heraus. Bilder und Film stammen aus Higgsfield (Seedance 2.0, Seedream 5.5), siehe `../higgsfield-gestaltung.md`.
 
 ## Inhalt
 
@@ -13,7 +13,7 @@ dist/                 Statische Webseite, ohne Build direkt hostbar
   einladung.html      Druckkarte A6 (Varianten siehe unten)
   config.js           Namen, Datum, Ort, Rückmeldung: hier alles anpassen
   app.js              Countdown, Navigation, Rückmeldung, Kalender
-  motion.js           Brief-Film per Scroll steuern, Karte herausheben
+  motion.js           Brief-Film per Scroll steuern, Karte aus der Tasche ziehen
   style.css           Gestaltung
   hochzeit.ics        Kalendereintrag
   assets/             Higgsfield-Bilder (WebP/JPG) und Brief-Film (MP4/WebM)

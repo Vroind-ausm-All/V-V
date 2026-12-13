@@ -1,17 +1,17 @@
 # Higgsfield-Gestaltung
 
-Idee: Die Einladung kommt als Brief. Beim Scrollen schmilzt das rote V&V-Wachssiegel, das Seidenband löst sich, die Klappe öffnet sich und die Karte gleitet heraus. Gestaltet in Papierweiß, Salbeigrün, Gold und Siegelrot, ruhig und hochwertig.
+Idee: Die Einladung kommt als Brief. Beim Scrollen schmilzt das rote V&V-Wachssiegel, das Seidenband löst sich, die Klappe öffnet sich und die echte Einladungskarte gleitet aus der Tasche heraus. Gestaltet in Papierweiß, Salbeigrün, Gold und Siegelrot, ruhig und hochwertig.
 
 Alle Bilder und Filme wurden mit Higgsfield erzeugt.
 
 ## Film: Der Brief öffnet sich (Seedance 2.0)
 
-| Datei | Format | Start- und Endbild | Higgsfield-Job |
+| Datei | Format | Start- und Endbild (Higgsfield-Jobs unten) | Higgsfield-Job |
 |---|---|---|---|
-| `assets/brief-quer.mp4` / `.webm` | 16:9, 1080p, 8 s, ohne Ton | `brief-quer.webp` → `brief-quer-offen.webp` | `1e2601e6-4c46-4e9e-8bc7-30c5a0df0615` |
-| `assets/brief-hoch.mp4` / `.webm` | 9:16, 1080p, 8 s, ohne Ton | `brief-hoch.webp` → `brief-hoch-offen.webp` | `6e64b773-95b4-44c4-bd78-95962088ae6f` |
+| `assets/brief-quer.mp4` / `.webm` | 16:9, 1080p, 8 s, ohne Ton | `brief-quer.webp` → Endbild quer | `1e2601e6-4c46-4e9e-8bc7-30c5a0df0615` |
+| `assets/brief-hoch.mp4` / `.webm` | 9:16, 1080p, 8 s, ohne Ton | `brief-hoch.webp` → Endbild hoch | `6e64b773-95b4-44c4-bd78-95962088ae6f` |
 
-Die Filme wurden mit einem Schlüsselbild alle 4 Bilder neu kodiert, damit sie sich beim Scrollen flüssig Bild für Bild ansteuern lassen. MP4 (H.264) ist für Safari und Chrome, WebM (VP9) für Browser ohne H.264.
+Die Filme wurden mit einem Schlüsselbild alle 4 Bilder neu kodiert, damit sie sich beim Scrollen flüssig Bild für Bild ansteuern lassen. Auf der Seite läuft der Film nur bis Sekunde 6: Dann ist die Klappe offen, die Karte im Film steckt noch im Umschlag. MP4 (H.264) ist für Safari und Chrome, WebM (VP9) für Browser ohne H.264.
 
 **Prompt (Seedance 2.0, Start- und Endbild vorgegeben)**
 > Locked-off static top-down camera, absolutely no camera movement, no zoom. Photorealistic macro product film of luxury wedding stationery in soft winter daylight. The deep red wax seal with the V&V monogram slowly warms and begins to melt: its glossy surface softens, the embossed letters gently lose their shape, and thick crimson wax flows downward in slow, viscous, realistic drips with soft specular highlights. As the wax gives way, the sage-green silk ribbon slips free and falls loosely to both sides of the envelope in soft curls. Then the triangular paper flap lifts gracefully and folds open upward, revealing the sage-green liner, and a blank ivory card slides smoothly upward out of the envelope. Slow, elegant, physically accurate motion, real paper and wax textures, shallow depth of field, no hands, no text appearing, no people.
@@ -22,11 +22,24 @@ Die Filme wurden mit einem Schlüsselbild alle 4 Bilder neu kodiert, damit sie s
 |---|---|---|
 | `assets/brief-quer.webp` | Startbild quer: geschlossener Brief mit Siegel und Band | `49af4801-2850-4daf-9704-a940e4b4e7e6` |
 | `assets/brief-hoch.webp` | Startbild hoch | `f8054559-5ca6-4604-9769-3353d801ab39` |
-| `assets/brief-quer-offen.webp` | Endbild quer: Siegel geschmolzen, Klappe offen, Karte halb heraus | `5deeb5d9-3378-4e5c-b3c2-b562ff9d609d` |
-| `assets/brief-hoch-offen.webp` | Endbild hoch | `c477e391-0a45-47e3-96a2-72a5549bb35a` |
+| (nur Vorlage) | Endbild quer für Seedance: Siegel geschmolzen, Klappe offen, Karte halb heraus | `5deeb5d9-3378-4e5c-b3c2-b562ff9d609d` |
+| (nur Vorlage) | Endbild hoch für Seedance | `c477e391-0a45-47e3-96a2-72a5549bb35a` |
 | `assets/siegel-vv.webp` | Wachssiegel V&V (Referenz für die Briefe, Abschluss, Druckkarte, Favicon) | `b9852a31-04e6-4840-9b66-5349f3a9026d` |
 | `assets/motiv-quer-1400.webp`, `druck-streifen.jpg` | Ringe mit Salbeiband: Hintergrund „Ort“, Bildstreifen der Druckkarte | `79236786-c128-4b80-b574-2d8c643ed0c4` |
 | `assets/papier.webp` | Papierstruktur als Seitenhintergrund | `ba418e6e-b0f9-4416-b4b8-05d0afe2b633` |
+
+## Leerer Umschlag (Seedream 5.5)
+
+Damit die echte Karte wirklich aus dem Brief kommt, gibt es den geöffneten Umschlag noch einmal ohne Karte. Seedream 5.5 hat dafür aus dem Endbild nur die Karte entfernt; Kamera, Umschlag, Siegel, Band und Licht bleiben gleich, die Geometrie passt also genau zum Film.
+
+| Datei | Verwendung | Higgsfield-Job |
+|---|---|---|
+| `assets/brief-quer-leer.webp` | Standbild quer: offener, leerer Umschlag (an die Farben des Films angeglichen) | `e5fa44f0-b771-4ff1-8218-2e4332e1a99f` |
+| `assets/brief-hoch-leer.webp` | Standbild hoch | `202f0212-748e-498b-930e-c74d2233d092` |
+| `assets/brief-quer-tasche.webp`, `brief-hoch-tasche.webp` | Aus dem Standbild ausgeschnitten: Vorderseite der Tasche mit dem geschmolzenen Siegel, freigestellt (Alpha). Liegt über der Karte. | – |
+
+**Prompt (Seedream 5.5, Endbild als Referenz)**
+> Remove the blank cream card that sticks out of the envelope. The envelope is now completely empty: where the card was, show the inside back panel of the envelope in the same handmade ivory deckle paper, and the open triangular flap with its sage green liner fully visible above it. Keep everything else exactly identical: camera angle, framing, envelope position and size, front pocket folds, melted red wax seal with drips, sage silk ribbon, background linen, soft winter window light and shadows.
 
 **Startbild (mit dem Siegel als Referenzbild)**
 > Photorealistic luxury wedding stationery still life, perfectly top-down overhead view. A single closed envelope made of thick warm ivory cotton paper with a soft deckled edge, shown from the back with its pointed triangular flap closed, placed exactly in the center of the frame. Exactly where the flap tip meets the envelope body sits the deep crimson-red wax seal from the reference image, with the embossed monogram "V&V" clearly legible. A thin sage-green silk ribbon wraps once horizontally around the envelope and runs underneath the wax seal. Seamless soft cream tabletop, soft diffuse winter window light, quiet luxury.
@@ -37,6 +50,7 @@ Die Filme wurden mit einem Schlüsselbild alle 4 Bilder neu kodiert, damit sie s
 ## Ablauf auf der Webseite
 
 1. Beim Laden liegt der geschlossene Brief mit V&V-Siegel und Band im Bild.
-2. Scrollen oder Wischen spult den Film vor und zurück: Das Siegel schmilzt, das Band fällt ab, die Klappe öffnet sich, die Karte gleitet heraus.
-3. Aus der leeren Karte im Film hebt sich die echte Einladungskarte mit den Namen und legt sich groß in die Bildmitte.
-4. Mit „Bewegung reduzieren“ im Betriebssystem zeigt die Seite direkt den geöffneten Brief mit der Karte.
+2. Scrollen oder Wischen spult den Film vor und zurück: Das Siegel schmilzt, das Band fällt ab, die Klappe öffnet sich.
+3. Sobald die Klappe offen ist, übernimmt das Standbild des leeren Umschlags. Drei Ebenen liegen übereinander: leerer Umschlag, echte Einladungskarte, Vorderseite der Tasche mit Siegel.
+4. Die Karte gleitet zwischen diesen Ebenen nach oben aus der Tasche, bis sie ganz frei ist. Erst dann kommt sie nach vorn, legt sich groß in die Bildmitte, und die Schrift erscheint.
+5. Mit „Bewegung reduzieren“ im Betriebssystem zeigt die Seite direkt den geöffneten Brief mit der Karte davor.
