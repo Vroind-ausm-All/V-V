@@ -26,9 +26,8 @@ DTSTAMP:20261212T120000Z
 DTSTART;TZID=Europe/Berlin:20270212T111500
 DTEND;TZID=Europe/Berlin:20270212T130000
 SUMMARY:Hochzeit Vasco & Viktoria
-DESCRIPTION:Standesamtliche Trauung 11:15–12:00 Uhr\, anschließend Sektempfan
- g. Bitte etwa 15 Minuten vorher da sein.
-LOCATION:Standesamt (Adresse folgt)
+DESCRIPTION:Trauung 11:15 Uhr\, danach Sektempfang.
+LOCATION:Standesamt\, Eberhardstraße 6\, 70173 Stuttgart
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY

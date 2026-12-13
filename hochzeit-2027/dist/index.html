@@ -4,269 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vasco &amp; Viktoria · 12. Februar 2027</title>
-<meta name="claude:search" content="Interaktive Online-Hochzeitseinladung zur standesamtlichen Trauung am 12. Februar 2027 mit anschließendem Sektempfang. Beim Scrollen öffnet sich ein rotes V&amp;V-Wachssiegel, ein salbeigrünes Seidenband schwebt durch die Seite. Mit Countdown, Ablauf, Zusageformular, Anreise und häufigen Fragen; Gestaltung in Papierweiß, Salbeigrün und Gold.">
+<meta name="claude:search" content="Interaktive Online-Hochzeitseinladung zur standesamtlichen Trauung am 12. Februar 2027. Beim Scrollen schmilzt ein rotes V&amp;V-Wachssiegel, der Brief öffnet sich und die Einladungskarte gleitet heraus. Danach Uhrzeit, Ort, Zusageformular und kurze Hinweise in Papierweiß, Salbeigrün und Gold.">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Einladung zur standesamtlichen Trauung von Vasco und Viktoria am 12. Februar 2027 um 11:15 Uhr, anschließend Sektempfang.">
+<meta name="description" content="Vasco und Viktoria heiraten am 12. Februar 2027 um 11:15 Uhr in Stuttgart.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f4efe4">
-<meta property="og:title" content="Vasco &amp; Viktoria sagen Ja">
-<meta property="og:description" content="Freitag, 12. Februar 2027 · 11:15 Uhr · anschließend Sektempfang">
-<meta property="og:image" content="assets/motiv-quer-1400.webp">
+<meta name="theme-color" content="#efe9dc">
+<meta property="og:title" content="Vasco &amp; Viktoria heiraten">
+<meta property="og:description" content="Freitag, 12. Februar 2027 · 11:15 Uhr · Stuttgart">
+<meta property="og:image" content="assets/brief-quer.webp">
 <link rel="icon" href="assets/siegel-vv.webp">
-<link rel="preload" href="assets/siegel-vv.webp" as="image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="motion.css">
 <script src="config.js"></script>
 </head>
 <body>
 
-<!-- Band (Canvas) schwebt hinter dem Inhalt durch die ganze Seite -->
-<canvas id="ribbon" aria-hidden="true"></canvas>
-
 <header id="top">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Zum Anfang">V<span>&amp;</span>V</a>
-    <nav id="nav" aria-label="Abschnitte">
-      <a href="#fakten">Eckdaten</a>
-      <a href="#ablauf">Ablauf</a>
-      <a href="#zusage">Zusage</a>
-      <a href="#ort">Ort</a>
-      <a href="#anreise">Anreise</a>
-      <a href="#fragen">Fragen</a>
-    </nav>
-    <div class="label date">12 · 02 · 27</div>
-    <button class="burger" id="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><i></i></button>
-  </div>
+  <a class="logo" href="#top" aria-label="Zum Anfang">V<i>&amp;</i>V</a>
+  <nav aria-label="Abschnitte">
+    <a href="#tag">Der Tag</a>
+    <a href="#zusage">Zusage</a>
+    <a href="#wissen">Gut zu wissen</a>
+  </nav>
 </header>
 
-<!-- HERO: das Siegel öffnet sich beim Scrollen -->
-<div class="hero" id="hero" aria-label="Vasco und Viktoria sagen Ja – 12. Februar 2027">
-  <div class="hero-sticky">
-    <picture class="hero-photo">
-      <source media="(max-aspect-ratio: 4/5)" srcset="assets/motiv-hoch-1080.webp">
-      <source media="(min-width: 1500px)" srcset="assets/motiv-quer-2400.webp">
-      <img id="heroPhoto" src="assets/motiv-quer-1400.webp" alt="Zwei goldene Ringe auf cremefarbenem Papier mit salbeigrünem Seidenband">
-    </picture>
-    <div class="hero-veil"></div>
-    <canvas id="heroRibbon" aria-hidden="true"></canvas>
-
-    <div class="hero-top">
-      <div class="wrap">
-        <div class="label"><span>Standesamtliche Trauung</span><span class="sep"> · </span><span>Sektempfang</span></div>
-        <div class="label meta"><span>Freitag</span><span class="sep"> · </span><span>12. Februar 2027</span><span class="sep"> · </span><span>11:15 Uhr</span></div>
-      </div>
-    </div>
-
-    <div class="hero-center">
-      <p class="hero-kicker reveal-step" data-from=".42" data-to=".62">Wir sagen Ja</p>
-      <h1 class="lockup" aria-label="Vasco und Viktoria">
-        <span class="lk-line"><span class="lk-out" aria-hidden="true">Vasco</span><span class="lk-fill" data-from=".45" data-to=".72" aria-hidden="true">Vasco</span></span>
-        <span class="lk-amp reveal-step" data-from=".55" data-to=".75" aria-hidden="true">&amp;</span>
-        <span class="lk-line"><span class="lk-out" aria-hidden="true">Viktoria</span><span class="lk-fill" data-from=".58" data-to=".86" aria-hidden="true">Viktoria</span></span>
-      </h1>
-      <p class="hero-date reveal-step" data-from=".7" data-to=".9">12. Februar 2027 · 11:15 Uhr</p>
-    </div>
-
-    <!-- Wachssiegel: zwei Hälften, die beim Öffnen auseinanderbrechen -->
-    <div class="seal" id="seal" aria-hidden="true">
-      <div class="seal-shadow"></div>
-      <img class="seal-half seal-l" src="assets/siegel-vv.webp" alt="">
-      <img class="seal-half seal-r" src="assets/siegel-vv.webp" alt="">
-    </div>
-
-    <div class="hero-bottom">
-      <div class="wrap">
-        <div class="label"><span id="heroOrt">Ort folgt</span></div>
-        <div class="scroll-hint" id="scrollHint">Scrollen oder wischen, um das Siegel zu öffnen</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- TICKER -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>Vasco <i>&amp;</i> Viktoria</span><span><i>·</i></span><span>Freitag, 12. 02. 2027</span><span><i>·</i></span><span>11:15 Uhr</span><span><i>·</i></span><span>Standesamtliche Trauung</span><span><i>·</i></span><span>anschließend Sektempfang</span><span><i>·</i></span><span>Wir sagen Ja</span><span><i>·</i></span>
+<!-- Brief: Siegel schmilzt, Klappe öffnet sich, Karte gleitet heraus.
+     Higgsfield-Film (Seedance), Bild für Bild an die Scrollposition gekoppelt. -->
+<div class="hero" id="hero">
+  <div class="stage">
+    <video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="shade" id="shade"></div>
+    <p class="hint" id="hint">Scrollen, um den Brief zu öffnen</p>
+    <article class="card" id="card" aria-label="Einladung">
+      <p class="card-kicker">Wir heiraten</p>
+      <h1>Vasco<i>&amp;</i>Viktoria</h1>
+      <span class="card-rule"></span>
+      <p class="card-date">Freitag, 12. Februar 2027</p>
+      <p class="card-time">11:15 Uhr · Stuttgart</p>
+    </article>
   </div>
 </div>
 
 <main>
 
-  <!-- Eckdaten -->
-  <section id="fakten" class="reveal">
-    <div class="wrap">
-      <div class="col-grid">
-        <div class="label">Noch so lange</div>
-        <div class="countdown" id="countdown" aria-live="polite">
-          <div class="cd-unit"><span class="cd-val" id="cd-d">—</span><span class="cd-label">Tage</span></div>
-          <div class="cd-unit"><span class="cd-val" id="cd-h">—</span><span class="cd-label">Std</span></div>
-          <div class="cd-unit"><span class="cd-val" id="cd-m">—</span><span class="cd-label">Min</span></div>
-          <div class="cd-unit"><span class="cd-val" id="cd-s">—</span><span class="cd-label">Sek</span></div>
+  <section id="tag" class="reveal">
+    <p class="eyebrow">Der Tag</p>
+    <div class="day">
+      <div class="moment"><span class="t">11:15</span><span class="w">Trauung</span></div>
+      <div class="moment"><span class="t">12:00</span><span class="w">Sektempfang</span></div>
+    </div>
+    <p class="lede">Ein kurzer, feierlicher Moment – und danach ein Glas auf uns.</p>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <section id="ort" class="place">
+    <img src="assets/motiv-quer-1400.webp" alt="" loading="lazy">
+    <div class="place-in reveal">
+      <p class="eyebrow light">Standesamt</p>
+      <p class="addr" data-ort-adresse>Eberhardstraße 6 | 70173 Stuttgart</p>
+      <div class="actions">
+        <a class="btn light" id="routeBtn" href="#" target="_blank" rel="noopener">Route</a>
+        <a class="btn light" id="gcal" href="#" target="_blank" rel="noopener">Google Kalender</a>
+        <a class="btn light" data-dl href="hochzeit.ics" download="Hochzeit-Vasco-Viktoria.ics">Kalender</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="zusage" class="reveal">
+    <p class="eyebrow">Zusage</p>
+    <h2>Seid ihr dabei?</h2>
+    <p class="lede">Gebt uns bitte bis zum <span data-rsvp-bis>10. Januar 2027</span> Bescheid.</p>
+    <form id="rsvp" novalidate>
+      <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" placeholder="Anna und Ben" required></label>
+      <div class="choice" role="radiogroup" aria-label="Kommt ihr?">
+        <label><input type="radio" name="kommt" value="ja"><span>Wir kommen</span></label>
+        <label><input type="radio" name="kommt" value="nein"><span>Leider nicht</span></label>
+      </div>
+      <div class="field" id="field-anzahl" hidden>
+        <span>Personen</span>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Weniger">−</button>
+          <input type="number" id="rsvp-anzahl" name="anzahl" min="1" max="8" value="1" inputmode="numeric" aria-label="Personen">
+          <button type="button" data-step="1" aria-label="Mehr">+</button>
         </div>
       </div>
-      <div class="facts-grid">
-        <div class="fact"><span class="label">Wann</span><div class="fact-val">12. Februar 2027<small>Freitag · Trauung 11:15 – 12:00 Uhr</small></div></div>
-        <div class="fact"><span class="label">Wo</span><div class="fact-val" data-ort-name>Standesamt<small data-ort-adresse>Adresse wird noch bekanntgegeben</small></div></div>
-        <div class="fact"><span class="label">Danach</span><div class="fact-val">Sektempfang<small>Anstoßen, Umarmen, Fotos – im Warmen</small></div></div>
-        <div class="fact"><span class="label">Bitte</span><div class="fact-val">Kurze Rückmeldung<small>bis <span data-rsvp-bis>10. Januar 2027</span></small></div></div>
-      </div>
-      <div class="cal-row">
-        <a class="btn btn-ghost" data-dl href="hochzeit.ics" download="Hochzeit-Vasco-Viktoria.ics"><span>In den Kalender</span></a>
-        <a class="btn btn-ghost" id="gcal" href="#" target="_blank" rel="noopener"><span>Google Kalender</span></a>
-      </div>
-    </div>
+      <label class="field"><span>Nachricht <em>optional</em></span><textarea name="nachricht" rows="2"></textarea></label>
+      <button class="btn solid" type="submit">Antworten</button>
+      <div class="response" id="rsvp-response" aria-live="polite"></div>
+    </form>
   </section>
 
-  <!-- Worum es geht -->
-  <section class="section-rule reveal">
-    <div class="wrap col-grid">
-      <div class="label">Worum es geht</div>
-      <div class="manifest">
-        <p>Mitten im Winter, wenn das Licht weich ist und die Tage noch kurz sind, sagen wir Ja.</p>
-        <p>Keine große Bühne, kein Programmheft. Eine schlichte Trauung im Standesamt, danach ein Glas Sekt mit den Menschen, die uns am meisten bedeuten.</p>
-        <p><strong>Ihr gehört dazu.</strong> Kommt, wie ihr seid – und bleibt, solange der Sekt reicht.</p>
-      </div>
-    </div>
+  <section id="wissen" class="reveal">
+    <p class="eyebrow">Gut zu wissen</p>
+    <dl class="notes">
+      <div><dt>Kleidung</dt><dd>Festlich und winterfest.</dd></div>
+      <div><dt>Fotos</dt><dd>Während der Trauung ohne Handy – danach gern.</dd></div>
+      <div><dt>Geschenke</dt><dd>Dass ihr da seid, ist das schönste.</dd></div>
+    </dl>
   </section>
 
-  <!-- Ablauf -->
-  <section id="ablauf" class="section-rule reveal">
-    <div class="wrap">
-      <div class="col-grid">
-        <div class="label">Ablauf</div>
-        <div><span class="label">Ein Vormittag im Februar</span></div>
-      </div>
-      <div class="chapters">
-        <div class="chapter"><span class="ch-ring"></span><span class="ch-time">ab 11:00</span><span class="ch-name">Ankommen</span><p class="ch-txt">Mäntel ablegen, Plätze finden, durchatmen. Bitte seid etwa eine Viertelstunde vorher da.</p></div>
-        <div class="chapter"><span class="ch-ring"></span><span class="ch-time">11:15</span><span class="ch-name">Die Trauung</span><p class="ch-txt">Eine kurze, persönliche Zeremonie im Standesamt. Handys dürfen in dieser Zeit gern in der Tasche bleiben.</p></div>
-        <div class="chapter"><span class="ch-ring"></span><span class="ch-time">12:00</span><span class="ch-name">Ja gesagt</span><p class="ch-txt">Gratulieren, Umarmen, Gruppenfoto. Wer Reis oder Konfetti mitbringt, nimmt es bitte auch wieder mit.</p></div>
-        <div class="chapter"><span class="ch-ring"></span><span class="ch-time">im Anschluss</span><span class="ch-name">Sektempfang</span><p class="ch-txt">Wir stoßen gemeinsam an – mit Sekt, Saft und ein paar Kleinigkeiten. Geschützt und warm, versprochen.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Zusage & Wünsche -->
-  <section id="zusage" class="section-rule reveal">
-    <div class="wrap">
-      <div class="col-grid">
-        <div class="label">Zusage &amp; Wünsche</div>
-        <div><span class="label">Bitte bis <span data-rsvp-bis>10. Januar 2027</span></span></div>
-      </div>
-
-      <div class="rsvp-wrap">
-        <div class="card">
-          <h3>Eure Wünsche</h3>
-          <p class="lead">Das schönste Geschenk ist, dass ihr da seid. Wer uns trotzdem etwas mitgeben möchte:</p>
-          <ul class="wish-list">
-            <li><span class="wish-n">01</span><div><strong>Ein Beitrag zur Reisekasse</strong><small>Für ein paar ruhige Tage zu zweit nach dem großen Tag.</small></div></li>
-            <li><span class="wish-n">02</span><div><strong>Gemeinsame Zeit</strong><small>Ein Gutschein für einen Abend, ein Essen, einen Ausflug – mit euch.</small></div></li>
-            <li><span class="wish-n">03</span><div><strong>Ein Foto vom Tag</strong><small>Schickt uns hinterher eure schönsten Schnappschüsse.</small></div></li>
-          </ul>
-        </div>
-
-        <form class="card" id="rsvp" novalidate>
-          <h3>Seid ihr dabei?</h3>
-          <p class="lead">Ein paar Klicks reichen. Wir bekommen eure Antwort als kurze Nachricht.</p>
-
-          <div class="field">
-            <label for="rsvp-name">Name(n)</label>
-            <input type="text" id="rsvp-name" name="name" autocomplete="name" placeholder="z. B. Anna und Ben" required>
-          </div>
-
-          <fieldset class="field">
-            <legend>Kommt ihr?</legend>
-            <div class="pill-row" role="radiogroup">
-              <label class="pill"><input type="radio" name="kommt" value="ja"><span>Ja, wir kommen</span></label>
-              <label class="pill"><input type="radio" name="kommt" value="nein"><span>Leider nicht</span></label>
-            </div>
-          </fieldset>
-
-          <div class="field" id="field-anzahl" hidden>
-            <label for="rsvp-anzahl">Wie viele Personen?</label>
-            <div class="stepper">
-              <button type="button" data-step="-1" aria-label="Weniger">−</button>
-              <input type="number" id="rsvp-anzahl" name="anzahl" min="1" max="8" value="1" inputmode="numeric">
-              <button type="button" data-step="1" aria-label="Mehr">+</button>
-            </div>
-          </div>
-
-          <div class="field" id="field-sekt" hidden>
-            <label class="check"><input type="checkbox" name="alkoholfrei"><span>Wir hätten gern etwas Alkoholfreies</span></label>
-          </div>
-
-          <div class="field">
-            <label for="rsvp-msg">Nachricht (optional)</label>
-            <textarea id="rsvp-msg" name="nachricht" rows="3" placeholder="Wir freuen uns …"></textarea>
-          </div>
-
-          <button class="btn btn-solid" type="submit"><span>Rückmeldung senden</span></button>
-          <div class="response" id="rsvp-response" aria-live="polite"></div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Ort -->
-  <div id="ort" class="loc-wrap">
-    <img id="locPhoto" src="assets/motiv-quer-1400.webp" alt="" loading="lazy">
-    <div class="loc-inner">
-      <span class="label">Hier sagen wir Ja</span>
-      <div class="loc-name" data-ort-name-plain>Standesamt</div>
-      <div class="loc-sub" data-ort-adresse>Adresse wird noch bekanntgegeben</div>
-      <a class="btn btn-light" id="routeBtn" href="#" target="_blank" rel="noopener" hidden><span>Route öffnen</span></a>
-    </div>
-  </div>
-
-  <!-- Anreise -->
-  <section id="anreise" class="section-rule reveal">
-    <div class="wrap">
-      <div class="col-grid">
-        <div class="label">Anreise &amp; Parken</div>
-        <div><span class="label">Rechtzeitig da sein · gemeinsam fahren</span></div>
-      </div>
-      <div class="travel-grid">
-        <div class="travel-card"><span class="travel-n">01 — Pünktlich</span><h4>Standesämter sind genau</h4><p>Die Trauung beginnt um 11:15 Uhr – und ist um 12:00 Uhr vorbei. Plant etwas Puffer für Parkplatzsuche und Garderobe ein.</p></div>
-        <div class="travel-card"><span class="travel-n">02 — Öffentlich</span><h4>Mit Bus und Bahn</h4><p>Sobald der Ort feststeht, ergänzen wir hier die nächste Haltestelle und den Fußweg.</p></div>
-        <div class="travel-card"><span class="travel-n">03 — Gemeinsam</span><h4>Fahrgemeinschaften</h4><p>Wer Plätze frei hat oder mitfahren möchte, schreibt es einfach in die Rückmeldung – wir bringen euch zusammen.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Fragen -->
-  <section id="fragen" class="section-rule reveal">
-    <div class="wrap">
-      <div class="col-grid">
-        <div class="label">Häufige Fragen</div>
-        <div><span class="label">Kurz beantwortet</span></div>
-      </div>
-      <div class="faq">
-        <details><summary>Gibt es einen Dresscode?</summary><p>Festlich, aber bequem – und bitte winterfest. Wer mag, greift zu Creme-, Salbei- oder Goldtönen; Pflicht ist nichts.</p></details>
-        <details><summary>Dürfen Kinder mitkommen?</summary><p>Ja, sehr gern. Gebt uns in der Rückmeldung einfach Bescheid, wie viele kleine Gäste kommen.</p></details>
-        <details><summary>Dürfen wir fotografieren?</summary><p>Während der Trauung lieber nicht – wir möchten in eure Gesichter schauen, nicht auf eure Handys. Danach: so viel ihr wollt.</p></details>
-        <details><summary>Wie lange dauert der Sektempfang?</summary><p>Etwa eine Stunde. Plant bis ungefähr 13:00 Uhr ein, wer länger bleiben möchte, ist herzlich willkommen.</p></details>
-        <details><summary>Was ist, wenn es schneit?</summary><p>Dann wird es umso schöner. Der Empfang findet geschützt statt; festes Schuhwerk für den Weg schadet trotzdem nicht.</p></details>
-        <details><summary>Wir können doch nicht kommen – was nun?</summary><p>Sagt uns kurz Bescheid. Wir stoßen dann in Gedanken mit euch an.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Outro -->
-  <section class="outro reveal" id="outro">
-    <div class="wrap">
-      <img class="outro-seal" src="assets/siegel-vv.webp" alt="" loading="lazy">
-      <h2>Bis zum <span>Ja.</span></h2>
-      <p>Wir freuen uns auf euch. Freitag, 12. Februar 2027 – um 11:15 Uhr.</p>
-    </div>
+  <section class="outro reveal">
+    <img src="assets/siegel-vv.webp" alt="" loading="lazy">
+    <h2>Bis zum <i>Ja.</i></h2>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="label">Vasco &amp; Viktoria</div>
-    <div class="label"><a href="einladung.html">Druckkarte</a><span data-dl> · <a href="hochzeit.ics" download>Kalender</a></span></div>
-  </div>
+  <span>Vasco &amp; Viktoria · 12.02.2027</span>
+  <a href="einladung.html">Druckkarte</a>
 </footer>
 
 <script src="app.js"></script>

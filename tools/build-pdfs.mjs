@@ -43,7 +43,7 @@ const planFile = path.join(dist, '_planung-druck.html');
 writeFileSync(planFile, planHtml);
 
 const jobs = [
-  ['einladung.html?variante=schlicht', 'Hochzeit-Einladung-A6-Entwurf.pdf'],
+  ['einladung.html?variante=schlicht', 'Hochzeit-Einladung-A6-schlicht.pdf'],
   ['einladung.html?variante=schlicht&bogen=a4', 'Hochzeit-Einladung-A4-zwei-Karten.pdf'],
   ['einladung.html?variante=motiv', 'Hochzeit-Einladung-Higgsfield-A6.pdf'],
   ['einladung.html?variante=motiv&bogen=a4', 'Hochzeit-Einladung-Higgsfield-A4.pdf'],

@@ -1,7 +1,9 @@
 # Hochzeit Vasco & Viktoria · 12.02.2027
 
 Online-Einladung und Druckkarten für die standesamtliche Trauung am Freitag, 12. Februar 2027, 11:15–12:00 Uhr, mit anschließendem Sektempfang.
-Aufbau und Abschnittsfolge orientieren sich an „33ter Sonnenstrahl“. Inhalt und Design sind auf die Hochzeit umgestellt: Papierweiß, Salbeigrün, Gold und ein rotes V&V-Wachssiegel. Die Bildmotive stammen aus Higgsfield (siehe `../higgsfield-gestaltung.md`).
+Standesamt · Eberhardstraße 6 | 70173 Stuttgart.
+
+Die Einladung kommt als Brief: Beim Scrollen schmilzt das V&V-Wachssiegel, der Brief öffnet sich und die Karte gleitet heraus. Bilder und Film stammen aus Higgsfield (Seedance 2.0), siehe `../higgsfield-gestaltung.md`.
 
 ## Inhalt
 
@@ -11,28 +13,28 @@ dist/                 Statische Webseite, ohne Build direkt hostbar
   einladung.html      Druckkarte A6 (Varianten siehe unten)
   config.js           Namen, Datum, Ort, Rückmeldung: hier alles anpassen
   app.js              Countdown, Navigation, Rückmeldung, Kalender
-  motion.js / .css    Siegel öffnen + schwebendes Seidenband (Canvas)
+  motion.js           Brief-Film per Scroll steuern, Karte herausheben
   style.css           Gestaltung
   hochzeit.ics        Kalendereintrag
-  assets/             Higgsfield-Motive (WebP/JPG)
+  assets/             Higgsfield-Bilder (WebP/JPG) und Brief-Film (MP4/WebM)
   fonts/              Cormorant Garamond & Jost, lokal eingebunden (keine Google-Server)
 output/pdf/           Fertige PDFs
 ```
 
 ## Abschnitte der Webseite
 
-Hero mit Siegel → Laufband → Eckdaten mit Countdown und Kalender → Worum es geht → Ablauf → Wünsche und Zusage → Ort → Anreise → Häufige Fragen → Abschluss.
+Brief mit Karte → Der Tag (11:15 Trauung, 12:00 Sektempfang) → Ort mit Route und Kalender → Zusage → Gut zu wissen → Abschluss.
 
 ## Anpassen
 
-Offene Angaben stehen in `dist/config.js` auf `null`. Auf der Seite erscheinen sie als „wird noch bekanntgegeben“.
+Alle Angaben stehen in `dist/config.js`.
 
-- `ort.name`, `ort.adresse`, `ort.karte`: Standesamt. Danach erscheint auch „Route öffnen“.
+- `ort.name`, `ort.adresse`, `ort.karte`: Standesamt und Adresse, optional ein eigener Kartenlink.
 - `rueckmeldung.email` oder `rueckmeldung.whatsapp`: Dann bekommt das Formular Knöpfe zum direkten Senden. Ohne diese Angaben wird die Rückmeldung als Text zum Kopieren und Teilen angezeigt.
 - `rueckmeldung.bis`: Frist, derzeit der Vorschlag 10. Januar 2027.
 - `link`: Öffentlicher Einladungslink, er erscheint dann auf der Druckkarte.
 
-Nach Änderungen am Ort bitte auch `LOCATION` in `dist/hochzeit.ics` anpassen und die PDFs neu erzeugen.
+Nach Änderungen am Ort bitte auch `LOCATION` in `dist/hochzeit.ics` anpassen und die PDFs neu erzeugen. Die Seite braucht einen Webserver (zum Beispiel `npm start`), weil der Brief-Film nachgeladen wird.
 
 ## Ansehen und drucken
 

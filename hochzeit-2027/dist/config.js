@@ -11,8 +11,8 @@ window.HOCHZEIT = {
   empfangEnde: '2027-02-12T13:00:00+01:00',
 
   ort: {
-    name: null,          // z. B. 'Standesamt Musterstadt'
-    adresse: null,       // z. B. 'Rathausplatz 1, 12345 Musterstadt'
+    name: 'Standesamt',
+    adresse: 'Eberhardstraße 6 | 70173 Stuttgart',
     karte: null,         // Link zu Google/Apple Maps
     empfang: null        // Ort des Sektempfangs, falls abweichend
   },

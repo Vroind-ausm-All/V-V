@@ -1,11 +1,12 @@
 # Hochzeit Vasco & Viktoria – Planung & Budget
 
-**Freitag, 12. Februar 2027 · Trauung 11:15–12:00 Uhr · anschließend Sektempfang**
+**Freitag, 12. Februar 2027 · Trauung 11:15–12:00 Uhr · anschließend Sektempfang**  
+Standesamt · Eberhardstraße 6 | 70173 Stuttgart
 
 Ziel: eine schöne, schlichte standesamtliche Hochzeit mit kleinem Gästekreis und möglichst wenig Kosten.
 Grundidee: kleiner Gästekreis, kurzer Sektempfang, ein geschützter Empfangsort und geliehene Ausstattung.
 
-Noch offen: Standesamt mit Adresse, Ort des Sektempfangs, Gästezahl, Gesamtbudget und wer die Rückmeldungen bekommt.
+Noch offen: Ort des Sektempfangs, Gästezahl, Gesamtbudget und wer die Rückmeldungen bekommt.
 
 ## 1. Checkliste
 
