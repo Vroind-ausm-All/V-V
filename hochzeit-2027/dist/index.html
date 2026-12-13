@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasco &amp; Viktoria · 12. Februar 2027</title>
+<meta name="claude:search" content="Interaktive Online-Hochzeitseinladung zur standesamtlichen Trauung am 12. Februar 2027. Beim Scrollen schmilzt ein rotes V&amp;V-Wachssiegel, der Brief öffnet sich und die Einladungskarte gleitet heraus. Danach Uhrzeit, Ort, Zusageformular und kurze Hinweise in Papierweiß, Salbeigrün und Gold.">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Vasco und Viktoria heiraten am 12. Februar 2027 um 11:15 Uhr in Stuttgart.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#efe9dc">
+<meta property="og:title" content="Vasco &amp; Viktoria heiraten">
+<meta property="og:description" content="Freitag, 12. Februar 2027 · 11:15 Uhr · Stuttgart">
+<meta property="og:image" content="assets/brief-quer.webp">
+<link rel="icon" href="assets/siegel-vv.webp">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+
+<header id="top">
+  <a class="logo" href="#top" aria-label="Zum Anfang">V<i>&amp;</i>V</a>
+  <nav aria-label="Abschnitte">
+    <a href="#tag">Der Tag</a>
+    <a href="#zusage">Zusage</a>
+    <a href="#wissen">Gut zu wissen</a>
+  </nav>
+</header>
+
+<!-- Brief: Siegel schmilzt, Klappe öffnet sich, Karte gleitet heraus.
+     Higgsfield-Film (Seedance), Bild für Bild an die Scrollposition gekoppelt. -->
+<div class="hero" id="hero">
+  <div class="stage">
+    <video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
+    <img class="plate" id="leer" alt="" aria-hidden="true" decoding="async">
+    <img class="plate" id="tasche" alt="" aria-hidden="true" decoding="async">
+    <div class="shade" id="shade"></div>
+    <p class="hint" id="hint">Scrollen, um den Brief zu öffnen</p>
+    <article class="card" id="card" aria-label="Einladung">
+      <p class="card-kicker">Wir heiraten</p>
+      <h1>Vasco<i>&amp;</i>Viktoria</h1>
+      <span class="card-rule"></span>
+      <p class="card-date">Freitag, 12. Februar 2027</p>
+      <p class="card-time">11:15 Uhr · Stuttgart</p>
+    </article>
+  </div>
+</div>
+
+<main>
+
+  <section id="tag" class="reveal">
+    <p class="eyebrow">Der Tag</p>
+    <div class="day">
+      <div class="moment"><span class="t">11:15</span><span class="w">Trauung</span></div>
+      <div class="moment"><span class="t">12:00</span><span class="w">Sektempfang</span></div>
+    </div>
+    <p class="lede">Ein kurzer, feierlicher Moment – und danach ein Glas auf uns.</p>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <section id="ort" class="place">
+    <img src="assets/motiv-quer-1400.webp" alt="" loading="lazy">
+    <div class="place-in reveal">
+      <p class="eyebrow light">Standesamt</p>
+      <p class="addr" data-ort-adresse>Eberhardstraße 6 | 70173 Stuttgart</p>
+      <div class="actions">
+        <a class="btn light" id="routeBtn" href="#" target="_blank" rel="noopener">Route</a>
+        <a class="btn light" id="gcal" href="#" target="_blank" rel="noopener">Google Kalender</a>
+        <a class="btn light" data-dl href="hochzeit.ics" download="Hochzeit-Vasco-Viktoria.ics">Kalender</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="zusage" class="reveal">
+    <p class="eyebrow">Zusage</p>
+    <h2>Seid ihr dabei?</h2>
+    <p class="lede">Gebt uns bitte bis zum <span data-rsvp-bis>10. Januar 2027</span> Bescheid.</p>
+    <form id="rsvp" novalidate>
+      <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" placeholder="Anna und Ben" required></label>
+      <div class="choice" role="radiogroup" aria-label="Kommt ihr?">
+        <label><input type="radio" name="kommt" value="ja"><span>Wir kommen</span></label>
+        <label><input type="radio" name="kommt" value="nein"><span>Leider nicht</span></label>
+      </div>
+      <div class="field" id="field-anzahl" hidden>
+        <span>Personen</span>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Weniger">−</button>
+          <input type="number" id="rsvp-anzahl" name="anzahl" min="1" max="8" value="1" inputmode="numeric" aria-label="Personen">
+          <button type="button" data-step="1" aria-label="Mehr">+</button>
+        </div>
+      </div>
+      <label class="field"><span>Nachricht <em>optional</em></span><textarea name="nachricht" rows="2"></textarea></label>
+      <button class="btn solid" type="submit">Antworten</button>
+      <div class="response" id="rsvp-response" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section id="wissen" class="reveal">
+    <p class="eyebrow">Gut zu wissen</p>
+    <dl class="notes">
+      <div><dt>Kleidung</dt><dd>Festlich und winterfest.</dd></div>
+      <div><dt>Fotos</dt><dd>Während der Trauung ohne Handy – danach gern.</dd></div>
+      <div><dt>Geschenke</dt><dd>Dass ihr da seid, ist das schönste.</dd></div>
+    </dl>
+  </section>
+
+  <section class="outro reveal">
+    <img src="assets/siegel-vv.webp" alt="" loading="lazy">
+    <h2>Bis zum <i>Ja.</i></h2>
+  </section>
+
+</main>
+
+<footer>
+  <span>Vasco &amp; Viktoria · 12.02.2027</span>
+  <a href="einladung.html">Druckkarte</a>
+</footer>
+
+<script src="app.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>
