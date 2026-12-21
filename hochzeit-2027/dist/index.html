@@ -23,6 +23,7 @@
   <a class="logo" href="#top" aria-label="Zum Anfang">V<i>&amp;</i>V</a>
   <nav aria-label="Abschnitte">
     <a href="#tag">Der Tag</a>
+    <a href="#geschichte" data-geschichte hidden>Unsere Geschichte</a>
     <a href="#zusage">Zusage</a>
     <a href="#wissen">Gut zu wissen</a>
   </nav>
@@ -38,6 +39,7 @@
     <div class="shade" id="shade"></div>
     <p class="hint" id="hint">Scrollen, um den Brief zu öffnen</p>
     <article class="card" id="card" aria-label="Einladung">
+      <p class="card-to" id="anrede" hidden></p>
       <p class="card-kicker">Wir heiraten</p>
       <h1>Vasco<i>&amp;</i>Viktoria</h1>
       <span class="card-rule"></span>
@@ -55,7 +57,15 @@
       <div class="moment"><span class="t">11:15</span><span class="w">Trauung</span></div>
       <div class="moment"><span class="t">12:00</span><span class="w">Sektempfang</span></div>
     </div>
-    <p class="lede">Ein kurzer, feierlicher Moment – und danach ein Glas auf uns.</p>
+    <p class="lede">Erst ein kurzer, feierlicher Moment – dann stoßen wir mit allen an.</p>
+    <figure class="sekt">
+      <img src="assets/sekt-quer.webp" alt="Zwei Sektschalen auf hellem Leinen im Winterlicht" loading="lazy" decoding="async">
+      <figcaption>Sekt für alle<small>ab 12 Uhr, direkt im Anschluss</small></figcaption>
+    </figure>
+    <a class="weiter" id="essenLink" href="essen/" hidden>
+      <span class="weiter-k">Für euch geht es danach weiter</span>
+      <span class="weiter-t">Essen im Cavallino</span>
+    </a>
     <p class="count" id="count" aria-live="polite"></p>
   </section>
 
@@ -72,11 +82,34 @@
     </div>
   </section>
 
+  <!-- Fotogeschichte: Bilder aus momente/ (nicht im öffentlichen Repo,
+       siehe tools/momente.py). Ohne Fotos bleibt der Abschnitt verborgen. -->
+  <section id="geschichte" class="story-intro reveal" hidden>
+    <p class="eyebrow">Unsere Geschichte</p>
+    <h2>Bis <i>hierher</i></h2>
+    <p class="lede">Scrollt durch ein paar unserer liebsten Momente.</p>
+  </section>
+  <div class="story" id="story" hidden>
+    <div class="story-stage">
+      <img class="story-table" alt="" aria-hidden="true" decoding="async">
+      <ol class="story-years" aria-label="Jahre"></ol>
+      <div class="story-pile"></div>
+      <div class="story-caps" aria-live="polite"></div>
+      <div class="story-note" aria-hidden="true">
+        <p class="note-k">Das nächste Bild</p>
+        <p class="note-t">machen wir mit euch.</p>
+        <span class="card-rule"></span>
+        <p class="note-d">12. Februar 2027</p>
+      </div>
+    </div>
+  </div>
+
   <section id="zusage" class="reveal">
     <p class="eyebrow">Zusage</p>
     <h2>Seid ihr dabei?</h2>
     <p class="lede">Gebt uns bitte bis zum <span data-rsvp-bis>10. Januar 2027</span> Bescheid.</p>
     <form id="rsvp" novalidate>
+      <label class="hp" aria-hidden="true">Webseite<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" placeholder="Anna und Ben" required></label>
       <div class="choice" role="radiogroup" aria-label="Kommt ihr?">
         <label><input type="radio" name="kommt" value="ja"><span>Wir kommen</span></label>
@@ -117,7 +150,20 @@
   <a href="einladung.html">Druckkarte</a>
 </footer>
 
+<dialog class="lb" id="lb" aria-label="Foto">
+  <figure>
+    <img id="lb-img" alt="">
+    <figcaption><span id="lb-d"></span><span id="lb-z"></span></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-x" data-lb="x" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" data-lb="-1" aria-label="Vorheriges Foto"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button type="button" class="lb-btn lb-next" data-lb="1" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+  <p class="lb-n" id="lb-n"></p>
+</dialog>
+
 <script src="app.js"></script>
 <script src="motion.js"></script>
+<script src="momente/liste.js"></script>
+<script src="geschichte.js"></script>
 </body>
 </html>

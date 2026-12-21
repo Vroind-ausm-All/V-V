@@ -47,6 +47,29 @@ Damit die echte Karte wirklich aus dem Brief kommt, gibt es den geöffneten Umsc
 **Endbild (mit dem Startbild als Referenz)**
 > Exactly the same camera position and envelope. The red wax seal has melted into a soft glossy crimson puddle with a few organic drips, the sage-green ribbon has come loose and lies in soft curls beside the envelope, the flap is fully opened upward revealing a pale sage-green liner, and a blank ivory card with a deckled edge stands two thirds out of the envelope.
 
+## Fotogeschichte, Sektempfang und Essen (GPT Image 2.6, 2K)
+
+| Datei | Verwendung | Higgsfield-Job |
+|---|---|---|
+| `assets/tisch-quer.webp` | Leinentisch für „Unsere Geschichte“, quer | `ec82d139-2734-4639-9f23-84f05e691160` |
+| `assets/tisch-hoch.webp` | Leinentisch, hoch (Handy) | `2a7f607b-1f4b-4b85-b62a-d9b0199b2a2f` |
+| `assets/essen-quer.webp` | Festtafel bei Kerzenlicht, Seite „Essen im Cavallino“ | `391bfad3-8eef-45aa-aece-7a7ff7934d4c` |
+| `assets/essen-hoch.webp` | Festtafel, hoch (Handy) | `a8392d30-c9f9-408d-a930-740610824aeb` |
+| `assets/sekt-quer.webp` | Zwei Sektschalen im Winterlicht, „Der Tag“ | `81fe4a83-b121-47be-b13d-3d6c6df33ecc` |
+
+Die Festtafel ist eine freie Stimmung, kein Foto des Restaurants.
+
+**Leinentisch**
+> Photorealistic luxury wedding stationery flat lay, perfectly top-down overhead view of a seamless warm ivory linen tablecloth with a fine natural weave, soft diffuse winter window light. Only at the far edges a sprig of dried silver-sage eucalyptus with small dried white everlasting flowers and a loose curl of thin sage-green silk ribbon. The center completely empty, generous negative space. No text, no people.
+
+**Festtafel**
+> Photorealistic editorial photograph of an intimate wedding dinner table in a warm, elegant Italian trattoria on a winter evening: crisp white linen, ivory taper candles in brass holders, crystal glasses, napkins tied with sage-green silk ribbon and a sprig of eucalyptus, low white winter flowers. No people, no text, no logos.
+
+**Sekt**
+> Two vintage crystal champagne coupes with pale golden sparkling wine on warm ivory linen, a sage-green silk ribbon and a sprig of dried eucalyptus, soft winter daylight from a window, glasses in the right third, calm empty space on the left. No text, no people.
+
+Die Fotos in „Unsere Geschichte“ sind eure eigenen Bilder (nicht im Repo). Sie liegen als Abzüge auf dem Leinentisch: Beim Scrollen kommt eines nach dem anderen nach vorn, mit Datum und einer Zeile, danach legt es sich zu den anderen. Am Ende liegt darauf eine Karte: „Das nächste Bild machen wir mit euch.“
+
 ## Ablauf auf der Webseite
 
 1. Beim Laden liegt der geschlossene Brief mit V&V-Siegel und Band im Bild.

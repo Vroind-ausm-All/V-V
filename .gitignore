@@ -1,1 +1,9 @@
 node_modules/
+.wrangler/
+.dev.vars
+
+# Private Fotos und Gästeliste: nicht ins öffentliche Repo
+hochzeit-2027/dist/momente/
+gaeste.csv
+gaeste.json
+links.csv

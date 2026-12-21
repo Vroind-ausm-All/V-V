@@ -34,9 +34,26 @@
 
   /* Zusage */
   const form = $('#rsvp'), out = $('#rsvp-response'), num = $('#rsvp-anzahl'), fA = $('#field-anzahl');
+  /* Persönlicher Link: ?k=CODE. Der Server (Cloudflare, functions/api/gast.js)
+     kennt die Gästeliste; die Seite selbst enthält keine Namen. */
+  const code = (new URLSearchParams(location.search).get('k') || '').trim().toLowerCase();
+  let gast = null, maxP = 8;
+  const essenLink = $('#essenLink');
+  if (code && /^[a-z0-9-]{3,32}$/.test(code)){
+    fetch('/api/gast?k=' + encodeURIComponent(code)).then(r => r.ok ? r.json() : null).then(g => {
+      if (!g || !g.ok) return;
+      gast = g;
+      if (g.anrede){ const a = $('#anrede'); a.textContent = g.anrede; a.hidden = false; }
+      if (g.name && !form.name.value) form.name.value = g.name;
+      maxP = Math.max(1, Math.min(8, g.personen || 1));
+      num.max = maxP; num.value = Math.min(+num.value || 1, maxP);
+      if (g.essen){ essenLink.href = '/essen/?k=' + encodeURIComponent(code); essenLink.hidden = false; }
+    }).catch(() => {});
+  }
+
   form.addEventListener('change', () => { fA.hidden = form.kommt.value !== 'ja'; });
   $$('.stepper button', form).forEach(b => b.addEventListener('click', () => {
-    num.value = Math.min(8, Math.max(1, (parseInt(num.value, 10) || 1) + +b.dataset.step));
+    num.value = Math.min(maxP, Math.max(1, (parseInt(num.value, 10) || 1) + +b.dataset.step));
   }));
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 
@@ -44,6 +61,27 @@
     e.preventDefault();
     const name = form.name.value.trim(), kommt = form.kommt.value;
     if (!name || !kommt){ out.innerHTML = '<p class="err">Bitte Namen eintragen und Ja oder Nein wählen.</p>'; return; }
+    const btn = form.querySelector('[type=submit]');
+
+    /* Direkt verschicken (Cloudflare: functions/api/zusage.js → E-Mail an euch) */
+    btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    const sent = await fetch('/api/zusage', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ art: 'trauung', k: code, name, kommt,
+        personen: kommt === 'ja' ? (parseInt(num.value, 10) || 1) : 0,
+        nachricht: form.nachricht.value.trim(), website: form.website.value })
+    }).then(r => r.ok ? r.json() : null).then(j => !!(j && j.ok)).catch(() => false);
+    btn.disabled = false; btn.textContent = 'Antworten';
+    if (sent){
+      const weiter = kommt === 'ja' && gast && gast.essen
+        ? `<a class="btn" href="/essen/?k=${encodeURIComponent(code)}">Weiter zum Essen im Cavallino</a>` : '';
+      out.innerHTML = `<strong>${kommt === 'ja' ? 'Wie schön – danke!' : 'Schade – danke euch.'}</strong>
+        <p>Eure Antwort ist bei uns angekommen. Ändern könnt ihr sie jederzeit, schickt sie einfach noch einmal.</p>
+        ${weiter ? `<div class="row">${weiter}</div>` : ''}`;
+      return;
+    }
+
+    /* Ohne Server (z. B. Vorschau): Antwort kopieren und selbst schicken */
     const lines = ['Zusage Hochzeit Vasco & Viktoria', '', 'Name: ' + name, 'Kommt: ' + (kommt === 'ja' ? 'Ja' : 'Leider nicht')];
     if (kommt === 'ja') lines.push('Personen: ' + (parseInt(num.value, 10) || 1));
     const msg = form.nachricht.value.trim();
