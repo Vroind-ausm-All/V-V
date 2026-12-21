@@ -28,8 +28,11 @@ dist/                 Statische Webseite, ohne Build direkt hostbar
   hochzeit.ics        Kalendereintrag
   assets/             Higgsfield-Bilder (WebP/JPG) und Brief-Film (MP4/WebM)
   fonts/              Cormorant Garamond & Jost, lokal eingebunden (keine Google-Server)
-druck/                Versandkarte A6 mit QR-Feld (versandkarte.html, Aquarell-Zweige)
-output/druck/         Fertige Versandkarten als PDF
+druck/                Druckkarten mit QR-Feld, Aquarell-Zweige
+  karte-din-lang.html Einladungskarte DIN lang für die Druckerei
+  versandkarte.html   Versandkarte A6
+  fonts/              Feste Schriftschnitte für den Druck
+output/druck/         Fertige Druckkarten als PDF
 output/pdf/           Ältere PDFs (Druckkarte quer, Planung)
 functions/            Cloudflare Pages Functions
   _middleware.js      Linkvorschau (WhatsApp, iMessage) mit absoluter Bildadresse
@@ -39,7 +42,8 @@ functions/            Cloudflare Pages Functions
 lib/gaeste.js         Gemeinsame Helfer der Funktionen
 tools/momente.py      Fotos zuschneiden, Look angleichen, Metadaten entfernen
 tools/gaeste.mjs      Gästeliste (CSV) → persönliche Links und Secret GAESTE
-tools/karten.mjs      Versandkarten als PDF, auch persönlich mit QR-Code je Haushalt
+tools/karten.mjs      Druckkarten als PDF (DIN lang als PDF/X-3), auch persönlich mit QR-Code
+tools/druckschriften.py  Feste Schriftschnitte für die Druck-PDFs
 ```
 
 ## Abschnitte der Webseite
@@ -79,6 +83,40 @@ node tools/gaeste.mjs gaeste.csv https://euer-projekt.pages.dev
 
 Das erzeugt `links.csv` (Links zum Verschicken, mit Anrede und Fassung) und `gaeste.json` (Inhalt für das Secret `GAESTE`). Codes bleiben beim erneuten Ausführen gleich. Diese Dateien stehen in `.gitignore`.
 
+## Einladungskarte DIN lang für die Druckerei
+
+DIN lang hoch, Endformat 99 × 210 mm (passt in einen DL-Umschlag 110 × 220 mm). Vorne Aquarell-Zweige, Namen und Datum. Hinten Anrede, Ablauf, Adresse und ein Feld für den QR-Code. Die Fassung mit Essen hat die Zeile „danach · Essen im Cavallino“.
+
+Fertig in `output/druck/`:
+
+| Datei | Wofür |
+|---|---|
+| `DIN-lang-Sektempfang-Druckerei.pdf` | Druckerei: Seite 1 vorne, Seite 2 hinten, QR-Feld frei |
+| `DIN-lang-mit-Essen-Druckerei.pdf` | dasselbe mit Essen |
+| `Muster-persoenliche-Karten-DIN-lang.pdf` | So sieht es persönlich aus (Beispielnamen, Platzhalter-Link) |
+| `Muster-Eindruck-DIN-lang.pdf` | Beispiel: nur QR-Code und Link zum Nachdrucken |
+
+Druckdaten:
+- Datenformat 105 × 216 mm: 3 mm Beschnitt rundum (so verlangt es z. B. WIRmachenDRUCK), keine Schnittmarken. Endformat und Beschnitt sind als TrimBox und BleedBox eingetragen.
+- Alle Texte halten mindestens 11 mm Abstand zur Schnittkante. Die Zweige laufen in den Beschnitt.
+- PDF/X-3 in CMYK, Profil ISO Coated v2 300 % (ECI), FOGRA39, das Standardprofil vieler Online-Druckereien (z. B. Flyeralarm). Höchster Farbauftrag 285 %.
+- Weiß bleibt unbedruckt, die Karte bekommt also die Farbe des Papiers.
+- Bilder verlustfrei mit 380–520 ppi. Schriften als TrueType eingebettet.
+
+Bestellen: 4/4-farbig (beidseitig), z. B. 350 g/m² Naturpapier oder Bilderdruck matt. Vor dem Hochladen das Datenformat im Datenblatt der Druckerei prüfen. Verlangt sie einen anderen Beschnitt (manche wollen 1 oder 2 mm), die Dateien damit neu erzeugen:
+
+```bash
+npm run karten -- --beschnitt 1
+```
+
+QR-Code auf die Karte:
+
+1. **Persönlich, von der Druckerei**: Nach `tools/gaeste.mjs` erzeugt `npm run karten -- links.csv` die Datei `Karten-persoenlich-DIN-lang.pdf`. Darin hat jede Karte Anrede, Fassung und eigenen QR-Code, auch als PDF/X-3. Das geht bei Druckereien mit Digitaldruck, die mehrseitige PDFs mit unterschiedlichen Karten annehmen (personalisierter Druck).
+2. **Ein Code für alle**: `npm run karten -- --link https://euer-projekt.pages.dev` setzt denselben QR-Code auf alle Karten. Das passt für die Sektempfang-Karten, weil Gäste ohne persönlichen Link ihren Namen in der Zusage selbst eintragen. Für die Karten mit Essen braucht es persönliche Links, denn die Seite zum Essen öffnet sich nur damit.
+3. **Freies Feld, Code selbst nachdrucken**: Die leeren Karten drucken lassen und mit `Eindruck-persoenlich-DIN-lang.pdf` (aus Weg 1) den QR-Code zuhause auf die Rückseite drucken. Das Blatt ist 99 × 210 mm, der Code sitzt genau im Feld. Erst auf Normalpapier testen und gegen das Licht halten. Oder Aufkleber bis 25 × 25 mm verwenden.
+
+Im Browser ansehen und ausprobieren: `druck/karte-din-lang.html`, oben Fassung, Beschnitt und Link wählen. Die festen Druckschriften in `druck/fonts/` macht `tools/druckschriften.py`.
+
 ## Versandkarten mit QR-Code
 
 Die Versandkarte ist A6 hoch (105 × 148 mm, passt in einen C6-Umschlag). Vorne Aquarell-Zweige (Higgsfield), Namen und Datum. Hinten Anrede, Ablauf, Adresse und ein Feld für den QR-Code mit dem Link zur Einladung. Die Fassung mit Essen hat hinten die zusätzliche Zeile „danach · Essen im Cavallino“.
@@ -103,12 +141,12 @@ Drei Wege zum QR-Code:
 2. **Im Browser**: `druck/versandkarte.html` öffnen, oben Fassung und Format wählen, `links.csv` laden oder einen Link für alle eintragen, drucken.
 3. **Freies Feld**: Die leeren Vorlagen drucken lassen und den QR-Code als Aufkleber (bis 29 × 29 mm) aufkleben oder den Link von Hand eintragen.
 
-Drucken: tatsächliche Größe (100 %), ohne Ränder. A4 beidseitig, an der kurzen Kante wenden – vorher eine Probeseite. Papier: Naturpapier oder Baumwollpapier in Creme oder Weiß, 300–350 g/m². Die PDFs sind in RGB; Online-Druckereien wandeln das selbst um. Endformat (TrimBox) und Beschnitt (BleedBox) sind in den A6-PDFs eingetragen.
+Drucken: tatsächliche Größe (100 %), ohne Ränder. A4 beidseitig, an der kurzen Kante wenden – vorher eine Probeseite. Papier: Naturpapier oder Baumwollpapier in Creme oder Weiß, 300–350 g/m². Die A6-PDFs sind in RGB; Online-Druckereien wandeln das selbst um. Endformat (TrimBox) und Beschnitt (BleedBox) sind in den A6-PDFs eingetragen.
 
-Neu erzeugen (Playwright mit Chromium und `npm install` im Hauptordner):
+Neu erzeugen (Playwright mit Chromium und `npm install` im Hauptordner; für PDF/X-3 zusätzlich Ghostscript und das Profil, unter Ubuntu `apt install ghostscript icc-profiles`):
 
 ```bash
-npm run karten              # leere Vorlagen
+npm run karten              # leere Vorlagen, DIN lang und A6
 npm run karten -- --muster  # Muster
 ```
 
