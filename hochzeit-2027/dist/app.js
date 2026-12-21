@@ -19,7 +19,7 @@
   $('#gcal').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
     action: 'TEMPLATE', text: 'Hochzeit Vasco & Viktoria',
     dates: g(C.beginn) + '/' + g(C.empfangEnde),
-    details: 'Trauung 11:15 Uhr, danach Sektempfang.', location: ortText
+    details: 'Trauung um 11:15 Uhr, ab 12 Uhr Sektempfang für alle.', location: ortText
   });
 
   /* Kopfzeile: nach dem Brief mit ruhigem Papierhintergrund */

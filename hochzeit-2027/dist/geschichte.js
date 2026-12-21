@@ -60,8 +60,9 @@
     if (loaded) return; loaded = true;
     prints.forEach(p => { const im = p.firstChild; im.src = im.dataset.src; });
   };
-  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)){ loadAll(); o.disconnect(); } },
-    { rootMargin: '150% 0px' }).observe(intro);
+  const nah = new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)){ loadAll(); o.disconnect(); } },
+    { rootMargin: '150% 0px' });
+  nah.observe(intro); nah.observe(story);   // auch wenn die Seite mitten in der Geschichte öffnet (Neu laden)
 
   if (reduce){ story.classList.add('static'); loadAll(); }
 

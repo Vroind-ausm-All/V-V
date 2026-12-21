@@ -9,17 +9,28 @@
 <meta name="description" content="Vasco und Viktoria heiraten am 12. Februar 2027 um 11:15 Uhr in Stuttgart.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#efe9dc">
+<meta name="referrer" content="same-origin">
+<!-- Vorschau in WhatsApp, iMessage & Co. Auf Cloudflare macht functions/_middleware.js
+     die Bild- und Seitenadresse absolut, wie es die Messenger verlangen. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Vasco &amp; Viktoria">
 <meta property="og:title" content="Vasco &amp; Viktoria heiraten">
 <meta property="og:description" content="Freitag, 12. Februar 2027 · 11:15 Uhr · Stuttgart">
-<meta property="og:image" content="assets/brief-quer.webp">
-<link rel="icon" href="assets/siegel-vv.webp">
+<meta property="og:image" content="assets/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ein cremefarbener Brief mit rotem V&amp;V-Wachssiegel und Salbeiband">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
 </head>
 <body>
 
-<header id="top">
+<header>
   <a class="logo" href="#top" aria-label="Zum Anfang">V<i>&amp;</i>V</a>
   <nav aria-label="Abschnitte">
     <a href="#tag">Der Tag</a>
@@ -78,8 +89,8 @@
     </div>
   </section>
 
-  <!-- Fotogeschichte: Bilder aus momente/ (nicht im öffentlichen Repo,
-       siehe tools/momente.py). Ohne Fotos bleibt der Abschnitt verborgen. -->
+  <!-- Fotogeschichte: Bilder aus momente/ (erzeugt mit tools/momente.py).
+       Ohne Fotos bleibt der Abschnitt verborgen. -->
   <section id="geschichte" class="story-intro reveal" hidden>
     <p class="eyebrow">Unsere Geschichte</p>
     <h2>Bis <i>hierher</i></h2>
@@ -143,7 +154,7 @@
 
 <footer>
   <span>Vasco &amp; Viktoria · 12.02.2027</span>
-  <a href="einladung.html">Druckkarte</a>
+  <a href="#top">Nach oben</a>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Foto">

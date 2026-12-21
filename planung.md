@@ -1,12 +1,13 @@
-# Hochzeit Vasco & Viktoria – Planung & Budget
+# Vasco & Viktoria – Planung & Budget
 
-**Freitag, 12. Februar 2027 · Trauung 11:15–12:00 Uhr · anschließend Sektempfang**  
+**Freitag, 12. Februar 2027 · Trauung 11:15–12:00 Uhr · ab 12 Uhr Sektempfang für alle · danach Essen im Cavallino für ausgewählte Gäste**  
 Standesamt · Eberhardstraße 6 | 70173 Stuttgart
 
 Ziel: eine schöne, schlichte standesamtliche Hochzeit mit kleinem Gästekreis und möglichst wenig Kosten.
 Grundidee: kleiner Gästekreis, kurzer Sektempfang, ein geschützter Empfangsort und geliehene Ausstattung.
 
-Noch offen: Ort des Sektempfangs, Gästezahl, Gesamtbudget und wer die Rückmeldungen bekommt.
+Noch offen: Ort des Sektempfangs, Gästezahl, Gesamtbudget, Uhrzeit und Adresse für das Essen im Cavallino.
+Geklärt: Zu- und Absagen kommen per E-Mail.
 
 ## 1. Checkliste
 
@@ -18,13 +19,17 @@ Noch offen: Ort des Sektempfangs, Gästezahl, Gesamtbudget und wer die Rückmeld
 - [ ] Gästeliste festlegen und Budgetrahmen besprechen
 - [ ] Ort für den Sektempfang klären: Vorraum oder Innenhof des Standesamts, ein Café in der Nähe oder ein Raum bei Familie oder Freund:innen, bei Kälte mit Plan B drinnen
 
-### Bis Mitte Dezember 2026
-- [ ] Einladungen verschicken: Druckkarte (A6) und Einladungslink
-- [ ] Rückmeldefrist: 10. Januar 2027 (Vorschlag)
+### Ende Dezember 2026
+- [ ] Tisch im Cavallino reservieren, Uhrzeit und Adresse in die Einladung eintragen
+- [ ] Gästeliste mit „Essen ja/nein“ anlegen, persönliche Links erzeugen
+- [ ] Cloudflare und Resend einrichten, einmal mit und einmal ohne Essen zusagen
+- [ ] Versandkarten mit persönlichem QR-Code drucken, Umschläge C6, verschicken
+- [ ] Rückmeldefrist: 10. Januar 2027 (Vorschlag, bei Versand nach Weihnachten lieber eine Woche später)
 - [ ] Ringe auswählen (nicht im Beispielbudget enthalten)
 
 ### Januar 2027
 - [ ] Rückmeldungen zählen und Mengen festlegen (siehe Mengenhilfe)
+- [ ] Personenzahl und Wünsche (vegetarisch, Allergien) ans Cavallino geben
 - [ ] Sekt, Saft und Fingerfood bestellen oder Helfer:innen einteilen
 - [ ] Gläser, Stehtische und Tischdecken leihen (Getränkehandel, Partyverleih, Freund:innen)
 - [ ] Blumen bestellen: Brautstrauß, Anstecker
@@ -33,9 +38,8 @@ Noch offen: Ort des Sektempfangs, Gästezahl, Gesamtbudget und wer die Rückmeld
 
 ### Woche davor
 - [ ] Ablauf mit Trauzeug:innen und Helfer:innen durchgehen
-- [ ] Getränke kaltstellen, Gläser abholen
+- [ ] Getränke kaltstellen, Gläser abholen, Wetter prüfen und Schirme bereitlegen
 - [ ] Ringe, Ausweise und Unterlagen in eine Mappe legen
-- [ ] Wetter prüfen, Schirme bereitlegen
 
 ## 2. Zeitplan am Tag
 
@@ -48,6 +52,7 @@ Noch offen: Ort des Sektempfangs, Gästezahl, Gesamtbudget und wer die Rückmeld
 | 12:00 | Gratulation, Gruppenfoto vor dem Standesamt | alle |
 | 12:15 | Sektempfang mit Anstoßen und Fingerfood | alle |
 | ca. 13:00 | Ende des Empfangs (wer mag, bleibt länger) | |
+| danach | gemeinsam zum Essen ins Cavallino | Gäste mit Essen |
 
 ## 3. Mengenhilfe (für 20 Personen)
 
@@ -80,5 +85,5 @@ Nicht enthalten: Ringe, Raummiete und Restaurantessen. Die Beträge sind Planung
 - Ein Freitagvormittag ist bei vielen Standesämtern ein günstiger, gut verfügbarer Termin.
 - Sekt im Getränkehandel kaufen, dort gibt es oft Gläser leihweise dazu, zum Teil kostenlos.
 - Fingerfood gemeinsam mit Familie und Freund:innen vorbereiten, statt Catering zu bestellen.
-- Einladungen selbst drucken: zwei A6-Karten auf einem A4-Blatt, festes Papier mit 250–300 g/m².
+- Einladungen selbst drucken: zwei A6-Karten auf einem A4-Blatt (Vorlage liegt bei), festes Papier mit 300–350 g/m².
 - Blumen der Saison wählen (im Februar zum Beispiel Tulpen, Ranunkeln, Eukalyptus).

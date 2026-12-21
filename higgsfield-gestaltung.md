@@ -68,7 +68,7 @@ Die Festtafel ist eine freie Stimmung, kein Foto des Restaurants.
 **Sekt**
 > Two vintage crystal champagne coupes with pale golden sparkling wine on warm ivory linen, a sage-green silk ribbon and a sprig of dried eucalyptus, soft winter daylight from a window, glasses in the right third, calm empty space on the left. No text, no people.
 
-Die Fotos in „Unsere Geschichte“ sind eure eigenen Bilder (nicht im Repo). Sie liegen als Abzüge auf dem Leinentisch: Beim Scrollen kommt eines nach dem anderen nach vorn, mit Datum und einer Zeile, danach legt es sich zu den anderen. Am Ende liegt darauf eine Karte: „Das nächste Bild machen wir mit euch.“
+Die Fotos in „Unsere Geschichte“ sind eure eigenen Bilder (`dist/momente/`, ohne Metadaten). Sie liegen als Abzüge auf dem Leinentisch: Beim Scrollen kommt eines nach dem anderen nach vorn, mit Datum und einer Zeile, danach legt es sich zu den anderen. Am Ende liegt darauf eine Karte: „Das nächste Bild machen wir mit euch.“
 
 ## Ablauf auf der Webseite
 

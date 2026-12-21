@@ -20,9 +20,11 @@ dist/                 Statische Webseite, ohne Build direkt hostbar
   app.js              Countdown, persönliche Links, Fassung mit Essen, Zusage, Kalender
   motion.js           Brief-Film per Scroll steuern, Karte aus der Tasche ziehen
   geschichte.js       Fotogeschichte „Unsere Geschichte“ mit Großansicht
-  momente/            Eure Fotos (privat, siehe unten)
+  momente/            Eure Fotos für die Fotogeschichte (ohne Metadaten)
   essen/abend.html    Teile der Einladung mit Essen, nur mit passendem Link
   style.css           Gestaltung
+  404.html            Seite „nicht gefunden“
+  _headers, robots.txt  Cloudflare: kein Suchmaschinen-Eintrag, Schutz-Kopfzeilen, Cache
   hochzeit.ics        Kalendereintrag
   assets/             Higgsfield-Bilder (WebP/JPG) und Brief-Film (MP4/WebM)
   fonts/              Cormorant Garamond & Jost, lokal eingebunden (keine Google-Server)
@@ -30,6 +32,7 @@ druck/                Versandkarte A6 mit QR-Feld (versandkarte.html, Aquarell-Z
 output/druck/         Fertige Versandkarten als PDF
 output/pdf/           Ältere PDFs (Druckkarte quer, Planung)
 functions/            Cloudflare Pages Functions
+  _middleware.js      Linkvorschau (WhatsApp, iMessage) mit absoluter Bildadresse
   api/zusage.js       Zusage → E-Mail an euch (über Resend)
   api/gast.js         Persönlicher Link → Anrede, Personen, Essen ja/nein
   essen/_middleware.js  Gibt essen/ nur für Gäste mit Essen heraus
@@ -132,7 +135,7 @@ python3 tools/momente.py auswahl.json dist/momente
 
 `auswahl.json` listet je Foto Datei, Datum, eine kurze Zeile und den Zuschnitt (siehe Kopf von `tools/momente.py`). Das Skript schneidet zu, gleicht die Farben leicht an und entfernt alle Metadaten (auch GPS). Ohne `dist/momente/` bleibt der Abschnitt einfach unsichtbar.
 
-Damit Cloudflare die Fotos mit ausliefert, müssen sie im Repo liegen. Das nur bei einem privaten Repo: erst auf GitHub unter Settings → General → Danger Zone → Change visibility auf **Private** stellen, dann die Zeile `hochzeit-2027/dist/momente/` aus `.gitignore` entfernen und die Fotos einchecken.
+Die 17 Fotos liegen im Repo, damit Cloudflare sie mit ausliefert. Solange das Repo öffentlich ist, kann sie jede:r sehen, der es findet. Auf GitHub unter Settings → General → Danger Zone → Change visibility lässt es sich auf **Private** stellen; Cloudflare Pages arbeitet auch mit privaten Repos.
 
 ## Anpassen
 
@@ -154,6 +157,10 @@ npm start
 
 Danach http://localhost:8080 öffnen. Die ältere Druckkarte A6 quer liegt unter `einladung.html` (`?variante=schlicht` ohne Foto, `&bogen=a4` zwei Karten auf A4); ihre PDFs werden mit `npm run pdf` erzeugt.
 
+## Linkvorschau
+
+Wer den Link in WhatsApp, iMessage oder Signal schickt, sieht den versiegelten Brief (`assets/vorschau.jpg`) mit „Vasco & Viktoria heiraten“ und Datum. Der persönliche Code bleibt dabei im Link, die Vorschau ist für alle gleich.
+
 ## Privat
 
-Die Seite enthält `noindex` und wird so nicht von Suchmaschinen erfasst. Namen, E-Mail-Adresse und Gästeliste stehen nicht im Code, sondern nur in den Cloudflare-Einstellungen.
+Die Seite enthält `noindex`, `robots.txt` sperrt Suchmaschinen aus, und `_headers` schickt dasselbe als Kopfzeile mit. Links nach außen (Route, Kalender) geben den persönlichen Code nicht weiter. Namen, E-Mail-Adresse und Gästeliste stehen nicht im Code, sondern nur in den Cloudflare-Einstellungen.
