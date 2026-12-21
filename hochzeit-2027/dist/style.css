@@ -111,25 +111,26 @@ h2{font:400 clamp(2.6rem,7vw,4.6rem)/1.05 var(--serif);margin-bottom:1.2rem}
 /* Unsere Geschichte */
 .story-intro{padding-bottom:clamp(2.5rem,6vw,4rem)}
 .story-intro h2 i,.outro h2 i{color:var(--sage)}
-.story{position:relative}
+.story{position:relative;background:#ebe5d8}
 .story-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#ebe5d8}
 .story-table{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .story-years{position:absolute;z-index:300;top:4.4rem;left:0;right:0;display:flex;justify-content:center;gap:clamp(1rem,4vw,2.6rem);list-style:none}
-.story-years button{position:relative;padding:.6rem .15rem;font-size:.7rem;letter-spacing:.3em;color:var(--soft);text-shadow:0 0 3px #ebe5d8,0 0 12px #ebe5d8,0 0 18px #ebe5d8;transition:color .5s}
+.story-years button{position:relative;padding:.6rem .15rem;font-size:.7rem;letter-spacing:.3em;color:var(--ink);opacity:.66;text-shadow:0 0 3px #ebe5d8,0 0 12px #ebe5d8,0 0 18px #ebe5d8;transition:opacity .5s}
 .story-years button::after{content:'';position:absolute;left:.15rem;right:.45rem;bottom:.2rem;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .6s var(--ease)}
-.story-years button.on{color:var(--ink)}
+.story-years button.on{opacity:1}
 .story-years button.on::after{transform:none}
 .story-pile{position:absolute;inset:0}
-.print{--dim:0;--lift:0;position:absolute;left:0;top:0;padding:clamp(6px,2.4%,14px);visibility:hidden;cursor:zoom-in;transform-origin:50% 50%;will-change:transform;
+.print{position:absolute;left:0;top:0;padding:clamp(6px,2.4%,14px);visibility:hidden;cursor:zoom-in;transform-origin:50% 50%;will-change:transform;
   background:#fbf8f1 url(assets/papier.webp) center/420px;
-  box-shadow:0 1px 1px rgba(50,40,25,.14),0 calc(10px + var(--lift) * 22px) calc(22px + var(--lift) * 34px) calc(-12px - var(--lift) * 6px) rgba(50,40,25,calc(.32 + var(--lift) * .12))}
+  box-shadow:0 1px 1px rgba(50,40,25,.14),0 18px 34px -14px rgba(50,40,25,.38)}
 .print.wide{padding:clamp(6px,1.6%,14px)}
 .print img{width:100%;height:100%;object-fit:cover;background:#e4ddcf}
-.print::after{content:'';position:absolute;inset:0;background:#ece6da;opacity:var(--dim);pointer-events:none}
+/* Schleier als eigene Ebene: wird nur überblendet, nie neu gezeichnet (geschichte.js) */
+.print .dim{position:absolute;inset:0;background:#ece6da;opacity:0;pointer-events:none;will-change:opacity}
 .print-cap{display:none}
 .story-caps{position:absolute;z-index:200;pointer-events:none}
 .story-veil{position:absolute;inset:0;z-index:99;pointer-events:none;opacity:0;will-change:opacity}
-.cap{position:absolute;inset:0 0 auto 0;visibility:hidden;opacity:0}
+.cap{position:absolute;inset:0 0 auto 0;visibility:hidden;opacity:0;will-change:transform,opacity}
 .cap-d{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#94733f;margin-bottom:.7rem}
 .cap-z{font:italic 400 clamp(1.7rem,3vw,2.6rem)/1.18 var(--serif);color:var(--ink);max-width:14ch;text-wrap:balance}
 .cap-n{margin-top:1.2rem;font-size:.66rem;letter-spacing:.24em;color:var(--soft)}

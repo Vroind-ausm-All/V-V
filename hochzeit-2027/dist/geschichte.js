@@ -37,7 +37,8 @@
     b.type = 'button';
     b.className = 'print' + (m.t === 'w' ? ' wide' : '');
     b.setAttribute('aria-label', `${m.d}: ${m.alt || m.z}. Groß ansehen`);
-    b.innerHTML = `<img alt="" decoding="async" data-src="momente/${m.n}.webp"><span class="print-cap">${esc(m.d)}<i>${esc(m.z)}</i></span>`;
+    b.innerHTML = `<img alt="" decoding="async" data-src="momente/${m.n}.webp"><span class="print-cap">${esc(m.d)}<i>${esc(m.z)}</i></span><i class="dim" aria-hidden="true"></i>`;
+    b._dim = b.lastChild;
     b.addEventListener('click', () => open(i));
     pile.appendChild(b);
     return b;
@@ -130,10 +131,12 @@
      bleibt bis i + .4 und legt sich bis i + .95 auf den Stapel. */
   const DIM = .58;
   let shown = -1, yearOn = '';
-  // Nur schreiben, was sich ändert: Die ruhenden Abzüge bleiben dann unberührt
-  // und der Browser muss sie nicht neu zeichnen (wichtig auf dem Handy).
+  // Nur schreiben, was sich ändert, und nur Lage (transform) und Deckkraft
+  // (opacity): Das verschiebt der Grafikprozessor, ohne neu zu zeichnen. Der
+  // Schleier über einem Abzug ist deshalb eine eigene, einfarbige Ebene (.dim),
+  // der Schatten bleibt fest. Sonst zeichnet Chrome auf Android beim Scrollen
+  // laufend Kacheln neu und zeigt kurz Lücken in den Fotos.
   const put = (el, k, v) => { if (el['_' + k] !== v){ el['_' + k] = v; el.style[k] = v; } };
-  const putVar = (el, k, v) => { if (el['_' + k] !== v){ el['_' + k] = v; el.style.setProperty(k, v); } };
   const r3 = v => Math.round(v * 1000) / 1000;
   function render(t){
     if (!L) return;
@@ -153,8 +156,7 @@
       put(p, 'visibility', e > 0 ? 'visible' : 'hidden');
       const front = e > 0 && l < 1;
       put(p, 'zIndex', String(front ? 100 + i : i));
-      putVar(p, '--dim', String(r3((front ? l : (e > 0 ? 1 : 0)) * DIM * (1 - end))));
-      putVar(p, '--lift', String(r3(front ? 1 - l : 0)));
+      put(p._dim, 'opacity', String(r3((front ? l : (e > 0 ? 1 : 0)) * DIM * (1 - end))));
       const ti = (front && l < .5) || end > .9 ? 0 : -1;
       if (p.tabIndex !== ti) p.tabIndex = ti;
       if (e > .5 && l < .5) focus = i;
