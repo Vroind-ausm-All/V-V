@@ -25,5 +25,9 @@ window.HOCHZEIT = {
 
   link: null,  // öffentlicher Einladungslink, erscheint dann auf der Druckkarte
 
+  // Nur für Vorschauen ohne Server: 'essen' zeigt die Einladung mit Essen.
+  // Auf der echten Seite null lassen – dort entscheidet der persönliche Link.
+  variante: null,
+
   privat: true // Einladungslink vorerst nur für das Paar sichtbar
 };

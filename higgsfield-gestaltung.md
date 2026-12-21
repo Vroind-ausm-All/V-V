@@ -77,3 +77,16 @@ Die Fotos in „Unsere Geschichte“ sind eure eigenen Bilder (nicht im Repo). S
 3. Sobald die Klappe offen ist, übernimmt das Standbild des leeren Umschlags. Drei Ebenen liegen übereinander: leerer Umschlag, echte Einladungskarte, Vorderseite der Tasche mit Siegel.
 4. Die Karte gleitet zwischen diesen Ebenen nach oben aus der Tasche, bis sie ganz frei ist. Erst dann kommt sie nach vorn, legt sich groß in die Bildmitte, und die Schrift erscheint.
 5. Mit „Bewegung reduzieren“ im Betriebssystem zeigt die Seite direkt den geöffneten Brief mit der Karte davor.
+
+## Versandkarte (GPT Image 2.6, 2K, transparenter Hintergrund)
+
+Aquarell-Zweige für die gedruckte Versandkarte (`hochzeit-2027/druck/`). Freigestellt, auf Druckgröße verkleinert (rund 450 dpi) und als WebP mit Alpha gespeichert.
+
+| Datei | Verwendung | Higgsfield-Job |
+|---|---|---|
+| `druck/assets/ecke-oben.webp` | Vorderseite, Zweige aus der Ecke oben links (läuft in den Beschnitt) | `2cd3427b-7774-4fb1-89bf-fe6798021ae4` |
+| `druck/assets/ecke-unten.webp` | Vorderseite, kleiner Zweig unten rechts | `22161509-3316-47c8-a813-1b0b7a0e6758` |
+| `druck/assets/zweig.webp` | Rückseite, Zweig über der Anrede | `31cb5e1b-29d0-4d3d-897b-36b84bd3013c` |
+
+**Prompt (Ecke oben, die anderen sinngemäß)**
+> Fine-art watercolor botanical corner arrangement for a luxury winter wedding invitation. Loose, airy, hand-painted sprays of silver-dollar eucalyptus, seeded eucalyptus, slender olive branches and a few small white winter berries, in soft muted sage green, grey-green and pale olive tones, with a handful of tiny delicate gold-leaf accents on a few leaf edges. The arrangement grows from the top-left corner of the image and trails diagonally toward the center, thinning out into single leaves; the bottom-right half of the image stays completely empty. Soft translucent watercolor washes, gentle pigment blooms, visible fine brush texture, elegant and restrained, lots of negative space. Isolated elements on a fully transparent background, no paper texture, no shadow, no frame, no text, no lettering.

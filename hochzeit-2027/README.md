@@ -1,49 +1,64 @@
 # Hochzeit Vasco & Viktoria · 12.02.2027
 
-Online-Einladung und Druckkarten für die standesamtliche Trauung am Freitag, 12. Februar 2027, 11:15–12:00 Uhr, danach Sektempfang für alle Gäste ab 12 Uhr. Für ausgewählte Gäste geht es anschließend zum Essen ins Cavallino (eigene Seite).
+Online-Einladung und Druckkarten für die standesamtliche Trauung am Freitag, 12. Februar 2027, 11:15–12:00 Uhr, danach Sektempfang für alle Gäste ab 12 Uhr.
 Standesamt · Eberhardstraße 6 | 70173 Stuttgart.
 
-Die Einladung kommt als Brief: Beim Scrollen schmilzt das V&V-Wachssiegel, der Brief öffnet sich und die Einladungskarte gleitet aus der Tasche heraus. Bilder und Film stammen aus Higgsfield (Seedance 2.0, Seedream 5.5), siehe `../higgsfield-gestaltung.md`.
+Die Einladung gibt es in zwei Fassungen, ihr wählt je Haushalt aus:
+
+- **Trauung & Sektempfang** – für alle Gäste.
+- **mit Essen im Cavallino** – dieselbe Einladung, dazu ein eigenes Kapitel „Essen im Cavallino“ und in der Zusage die Frage nach dem Essen.
+
+Die Einladung kommt als Brief: Beim Scrollen schmilzt das V&V-Wachssiegel, der Brief öffnet sich und die Einladungskarte gleitet aus der Tasche heraus. Bilder und Film stammen aus Higgsfield (Seedance 2.0, Seedream 5.5, GPT Image 2.6), siehe `../higgsfield-gestaltung.md`.
 
 ## Inhalt
 
 ```
 dist/                 Statische Webseite, ohne Build direkt hostbar
   index.html          Interaktive Einladung
-  einladung.html      Druckkarte A6 (Varianten siehe unten)
+  einladung.html      Druckkarte A6 quer (ältere Fassung, siehe unten)
   config.js           Namen, Datum, Ort, Rückmeldung: hier alles anpassen
-  app.js              Countdown, persönliche Links, Rückmeldung, Kalender
+  app.js              Countdown, persönliche Links, Fassung mit Essen, Zusage, Kalender
   motion.js           Brief-Film per Scroll steuern, Karte aus der Tasche ziehen
   geschichte.js       Fotogeschichte „Unsere Geschichte“ mit Großansicht
-  momente/            Eure Fotos (privat, nicht im Repo, siehe unten)
-  essen/              Seite „Essen im Cavallino“, nur mit persönlichem Link
+  momente/            Eure Fotos (privat, siehe unten)
+  essen/abend.html    Teile der Einladung mit Essen, nur mit passendem Link
   style.css           Gestaltung
   hochzeit.ics        Kalendereintrag
   assets/             Higgsfield-Bilder (WebP/JPG) und Brief-Film (MP4/WebM)
   fonts/              Cormorant Garamond & Jost, lokal eingebunden (keine Google-Server)
-output/pdf/           Fertige PDFs
+druck/                Versandkarte A6 mit QR-Feld (versandkarte.html, Aquarell-Zweige)
+output/druck/         Fertige Versandkarten als PDF
+output/pdf/           Ältere PDFs (Druckkarte quer, Planung)
 functions/            Cloudflare Pages Functions
   api/zusage.js       Zusage → E-Mail an euch (über Resend)
   api/gast.js         Persönlicher Link → Anrede, Personen, Essen ja/nein
-  essen/_middleware.js  Schützt /essen/: nur für Gäste mit Essen
+  essen/_middleware.js  Gibt essen/ nur für Gäste mit Essen heraus
 lib/gaeste.js         Gemeinsame Helfer der Funktionen
 tools/momente.py      Fotos zuschneiden, Look angleichen, Metadaten entfernen
 tools/gaeste.mjs      Gästeliste (CSV) → persönliche Links und Secret GAESTE
+tools/karten.mjs      Versandkarten als PDF, auch persönlich mit QR-Code je Haushalt
 ```
 
 ## Abschnitte der Webseite
 
-Brief mit Karte → Der Tag (11:15 Trauung, 12:00 Sekt für alle; mit Essen-Einladung zusätzlich „Für euch geht es danach weiter“) → Ort mit Route und Kalender → Unsere Geschichte (Fotogeschichte) → Zusage → Gut zu wissen → Abschluss.
+Brief mit Karte → Der Tag (11:15 Trauung, 12:00 Sekt für alle) → Ort mit Route und Kalender → Unsere Geschichte (Fotogeschichte) → Zusage → Gut zu wissen → Abschluss.
 
-## So ist es organisiert
+In der Fassung **mit Essen** kommt dazu:
+- auf der Karte im Brief die Zeile „danach Essen im Cavallino“,
+- unter „Der Tag“ der Hinweis „Für euch geht es danach weiter“,
+- vor der Zusage das Kapitel „Essen im Cavallino“ mit Kerzenlicht-Tafel, Uhrzeit, Adresse, Route und Kalender,
+- in der Zusage die Frage „Und zum Essen im Cavallino?“ mit Platz für vegetarisch, Allergien und Wünsche,
+- „Der Abend“ in der Navigation.
 
-Jeder Haushalt bekommt einen persönlichen Link, zum Beispiel `https://eure-seite.pages.dev/?k=2mcux9`.
+## So wählt ihr aus
+
+Jeder Haushalt bekommt einen persönlichen Link, zum Beispiel `https://euer-projekt.pages.dev/?k=2mcux9`. In der Gästeliste entscheidet die Spalte **Essen** (ja/nein), welche Fassung der Haushalt sieht.
 
 - Die Karte im Brief begrüßt mit eurer Anrede („Liebe Anna, lieber Ben“), Name und Personenzahl sind in der Zusage schon eingetragen.
-- Wer auch zum Essen eingeladen ist, sieht unter „Der Tag“ den Weg zur zweiten Seite und kann dort extra zusagen, mit Platz für vegetarisch, Allergien und Wünsche.
-- Alle anderen sehen nur Trauung und Sektempfang. Die Essen-Seite öffnet sich auf dem Server nur mit einem Link, der zum Essen gehört.
-- Jede Zu- oder Absage kommt als E-Mail bei euch an. Wer noch einmal antwortet, überschreibt im Speicher die alte Antwort.
-- Ein allgemeiner Link ohne `?k=` funktioniert auch: dann ohne Anrede und ohne Essen.
+- Wer „Essen: nein“ hat, sieht nur Trauung und Sektempfang – nichts deutet auf den Abend hin. Die Teile zum Essen liegen in `dist/essen/abend.html`, und der Server gibt sie nur mit einem Link heraus, der zum Essen gehört.
+- Eine Antwort umfasst alles: Trauung und Sekt, bei Gästen mit Essen auch das Essen. Sie kommt als E-Mail bei euch an, zum Beispiel „Zusage Hochzeit + Essen: Anna und Ben (2)“. Wer noch einmal antwortet, überschreibt im Speicher die alte Antwort.
+- Der allgemeine Link ohne `?k=` zeigt die Fassung Trauung & Sektempfang, ohne Anrede.
+- Eine allgemeine Einladung mit Essen (ohne Namen) geht auch: in der Gästeliste eine Zeile ohne Namen mit „Essen: ja“ anlegen.
 
 ### Gästeliste
 
@@ -56,10 +71,43 @@ Oma Inge;Liebe Oma;1;nein;
 ```
 
 ```bash
-node tools/gaeste.mjs gaeste.csv https://eure-seite.pages.dev
+node tools/gaeste.mjs gaeste.csv https://euer-projekt.pages.dev
 ```
 
-Das erzeugt `links.csv` (Links zum Verschicken) und `gaeste.json` (Inhalt für das Secret `GAESTE`). Codes bleiben beim erneuten Ausführen gleich. Diese Dateien stehen in `.gitignore`.
+Das erzeugt `links.csv` (Links zum Verschicken, mit Anrede und Fassung) und `gaeste.json` (Inhalt für das Secret `GAESTE`). Codes bleiben beim erneuten Ausführen gleich. Diese Dateien stehen in `.gitignore`.
+
+## Versandkarten mit QR-Code
+
+Die Versandkarte ist A6 hoch (105 × 148 mm, passt in einen C6-Umschlag). Vorne Aquarell-Zweige (Higgsfield), Namen und Datum. Hinten Anrede, Ablauf, Adresse und ein Feld für den QR-Code mit dem Link zur Einladung. Die Fassung mit Essen hat hinten die zusätzliche Zeile „danach · Essen im Cavallino“.
+
+Fertig in `output/druck/`:
+
+| Datei | Wofür |
+|---|---|
+| `Versandkarte-Sektempfang-A6-Druckerei.pdf` | Druckerei: Seite 1 vorne, Seite 2 hinten, 3 mm Beschnitt, QR-Feld frei |
+| `Versandkarte-mit-Essen-A6-Druckerei.pdf` | dasselbe mit Essen |
+| `Versandkarte-Sektempfang-A4-zuhause.pdf` | Zuhause: zwei Karten auf A4 quer mit Schnittmarken, QR-Feld frei |
+| `Versandkarte-mit-Essen-A4-zuhause.pdf` | dasselbe mit Essen |
+| `Muster-persoenliche-Karten-*.pdf` | So sieht es persönlich aus (Beispielnamen, Platzhalter-Link) |
+
+Drei Wege zum QR-Code:
+
+1. **Alles auf einmal, persönlich**: Nach `tools/gaeste.mjs` die Karten erzeugen – jede Karte mit Anrede, richtiger Fassung und eigenem QR-Code:
+   ```bash
+   npm run karten -- links.csv
+   ```
+   Ergebnis: `output/druck/Karten-persoenlich-A6.pdf` und `-A4.pdf` (stehen in `.gitignore`).
+2. **Im Browser**: `druck/versandkarte.html` öffnen, oben Fassung und Format wählen, `links.csv` laden oder einen Link für alle eintragen, drucken.
+3. **Freies Feld**: Die leeren Vorlagen drucken lassen und den QR-Code als Aufkleber (bis 29 × 29 mm) aufkleben oder den Link von Hand eintragen.
+
+Drucken: tatsächliche Größe (100 %), ohne Ränder. A4 beidseitig, an der kurzen Kante wenden – vorher eine Probeseite. Papier: Naturpapier oder Baumwollpapier in Creme oder Weiß, 300–350 g/m². Die PDFs sind in RGB; Online-Druckereien wandeln das selbst um. Endformat (TrimBox) und Beschnitt (BleedBox) sind in den A6-PDFs eingetragen.
+
+Neu erzeugen (Playwright mit Chromium und `npm install` im Hauptordner):
+
+```bash
+npm run karten              # leere Vorlagen
+npm run karten -- --muster  # Muster
+```
 
 ## Zusagen per E-Mail: Cloudflare Pages
 
@@ -70,13 +118,13 @@ Das erzeugt `links.csv` (Links zum Verschicken) und `gaeste.json` (Inhalt für d
    - `RESEND_API_KEY`: der Schlüssel aus Schritt 1, als Secret
    - `GAESTE`: Inhalt von `gaeste.json`, als Secret
 4. Optional **Settings → Bindings → KV namespace** mit dem Namen `ZUSAGEN`: Dann liegt jede Antwort zusätzlich in Cloudflare.
-5. Neu bereitstellen und mit dem eigenen Link testen.
+5. Neu bereitstellen und mit einem eigenen Link testen (einmal mit und einmal ohne Essen).
 
 Ohne Server (lokal mit `npm start` oder im Ansichtslink) zeigt das Formular die Antwort zum Kopieren an, statt sie zu senden. Lokal mit allen Funktionen testen: `npx wrangler pages dev dist --binding GAESTE="$(cat gaeste.json)"`.
 
 ## Fotos
 
-Die Fotos für „Unsere Geschichte“ liegen in `dist/momente/` und gehören nicht in ein öffentliches Repo. Erzeugt werden sie mit:
+Die Fotos für „Unsere Geschichte“ liegen in `dist/momente/`. Erzeugt werden sie mit:
 
 ```bash
 python3 tools/momente.py auswahl.json dist/momente
@@ -84,7 +132,7 @@ python3 tools/momente.py auswahl.json dist/momente
 
 `auswahl.json` listet je Foto Datei, Datum, eine kurze Zeile und den Zuschnitt (siehe Kopf von `tools/momente.py`). Das Skript schneidet zu, gleicht die Farben leicht an und entfernt alle Metadaten (auch GPS). Ohne `dist/momente/` bleibt der Abschnitt einfach unsichtbar.
 
-Damit Cloudflare die Fotos mit ausliefert, müssen sie im Repo liegen: Das Repo dafür auf privat stellen und dann die Zeile `hochzeit-2027/dist/momente/` aus `.gitignore` entfernen.
+Damit Cloudflare die Fotos mit ausliefert, müssen sie im Repo liegen. Das nur bei einem privaten Repo: erst auf GitHub unter Settings → General → Danger Zone → Change visibility auf **Private** stellen, dann die Zeile `hochzeit-2027/dist/momente/` aus `.gitignore` entfernen und die Fotos einchecken.
 
 ## Anpassen
 
@@ -92,32 +140,19 @@ Alle Angaben stehen in `dist/config.js`.
 
 - `ort.name`, `ort.adresse`, `ort.karte`: Standesamt und Adresse, optional ein eigener Kartenlink.
 - `rueckmeldung.email` oder `rueckmeldung.whatsapp`: Nur für die Fassung ohne Server, dann gibt es Knöpfe zum direkten Senden. Auf Cloudflare geht die Zusage automatisch per E-Mail raus.
-- Essen im Cavallino: Uhrzeit, Adresse und Kartenlink oben in `dist/essen/essen.js`.
 - `rueckmeldung.bis`: Frist, derzeit der Vorschlag 10. Januar 2027.
-- `link`: Öffentlicher Einladungslink, er erscheint dann auf der Druckkarte.
+- `variante`: nur für Vorschauen ohne Server (`'essen'` zeigt die Fassung mit Essen). Auf der echten Seite `null` lassen.
+- Essen im Cavallino: Uhrzeit, Adresse und Kartenlink oben in `dist/essen/abend.html` (`data-beginn`, `data-ende`, `data-adresse`, `data-karte`). Solange sie leer sind, steht dort „folgt“.
 
 Nach Änderungen am Ort bitte auch `LOCATION` in `dist/hochzeit.ics` anpassen und die PDFs neu erzeugen. Die Seite braucht einen Webserver (zum Beispiel `npm start`), weil der Brief-Film nachgeladen wird.
 
-## Ansehen und drucken
+## Ansehen
 
 ```bash
 npm start
 ```
 
-Danach http://localhost:8080 öffnen.
-
-Druckkarte im Browser:
-- `einladung.html`: mit Higgsfield-Motiv, A6 quer
-- `einladung.html?variante=schlicht`: ohne Foto, am günstigsten
-- `…&bogen=a4`: zwei Karten auf einem A4-Blatt mit Schnittmarken
-
-Beim Drucken „Tatsächliche Größe“ und keine Ränder wählen. Empfohlen ist festes Papier mit 250–300 g/m².
-
-PDFs neu erzeugen (dafür wird Playwright mit Chromium gebraucht):
-
-```bash
-npm install && npm run pdf
-```
+Danach http://localhost:8080 öffnen. Die ältere Druckkarte A6 quer liegt unter `einladung.html` (`?variante=schlicht` ohne Foto, `&bogen=a4` zwei Karten auf A4); ihre PDFs werden mit `npm run pdf` erzeugt.
 
 ## Privat
 

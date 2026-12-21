@@ -7,3 +7,6 @@ hochzeit-2027/dist/momente/
 gaeste.csv
 gaeste.json
 links.csv
+
+# Persönliche Druckkarten (Namen und Links)
+hochzeit-2027/output/druck/Karten-persoenlich-*.pdf

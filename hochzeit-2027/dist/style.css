@@ -11,6 +11,7 @@
   --ease:cubic-bezier(.22,.8,.24,1);
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
 html{background:var(--paper) url(assets/papier.webp) repeat;background-size:768px;scroll-behavior:smooth;color-scheme:light}
 body{color:var(--ink);font:300 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
@@ -22,6 +23,8 @@ img,video{display:block;max-width:100%}
 /* Kopf */
 header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1.2rem,4vw,3rem);pointer-events:none}
 header>*{pointer-events:auto}
+header::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(243,238,228,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .5s var(--ease)}
+header.fest::before{opacity:1}
 .logo{font:500 1.5rem/1 var(--serif);letter-spacing:.04em}
 .logo i{color:var(--wax);margin:0 .06em}
 nav{display:flex;gap:clamp(1rem,3vw,2.4rem)}
@@ -54,6 +57,18 @@ nav a:hover{color:var(--ink)}
 .card-rule{width:2.6rem;height:1px;background:var(--gold);margin-bottom:1em}
 .card-date{font:italic 400 clamp(1.05rem,2.6vw,1.4rem)/1.3 var(--serif)}
 .card-time{font-size:clamp(.64rem,1.6vw,.76rem);letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin-top:.5em}
+/* Kleine Karte (Handy): Namen in einer Zeile, alles im Verhältnis zur Kartengröße */
+.card{container-type:inline-size}
+@container (max-width:520px){
+  .card-to{font-size:max(12px,4.3cqw);margin-bottom:.35em}
+  .card-kicker{font-size:max(8px,2.7cqw)}
+  .card h1{flex-direction:row;align-items:baseline;gap:.2em;font-size:10cqw;margin:.38em 0 .3em}
+  .card h1 i{font-size:.72em}
+  .card-rule{margin-bottom:.75em}
+  .card-date{font-size:4.6cqw}
+  .card-time{font-size:max(8px,2.8cqw);margin-top:.35em}
+  .card-plus{font-size:4.1cqw;margin-top:.5em}
+}
 
 /* Inhalt */
 main{position:relative;z-index:1}
@@ -204,25 +219,29 @@ footer a:hover{color:var(--ink)}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
-/* Essen im Cavallino */
-.e-hero{position:relative;height:100vh;height:100svh;min-height:520px;display:grid;place-items:end center;overflow:hidden;color:#fbf8f1;text-align:center}
-.e-hero picture,.e-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.e-hero img{animation:eZoom 14s var(--ease) both}
-@keyframes eZoom{from{transform:scale(1.08)}}
-.e-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.35) 0%,rgba(20,16,12,0) 30%,rgba(20,16,12,.25) 55%,rgba(20,16,12,.82) 100%)}
-.e-hero-in{position:relative;z-index:1;padding:0 1.2rem clamp(3.5rem,10vh,6rem)}
-.e-hero h1{font:400 clamp(3rem,9vw,6.2rem)/1 var(--serif);margin:.2em 0 .35em}
-.e-hero h1 i{color:#d9c39a}
-.e-hero .card-to{color:rgba(251,248,241,.85)}
-.e-date{font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(251,248,241,.85)}
-.essen header .logo,.essen header nav a{color:#fbf8f1}
-.essen header.scrolled .logo,.essen header.scrolled nav a{color:var(--ink)}
+/* Einladung mit Essen (Teile aus essen/abend.html) */
+.card-plus{font:italic 400 clamp(.9rem,2.2vw,1.1rem)/1.3 var(--serif);color:var(--gold);margin-top:.7em}
+.abend{width:100%;max-width:none;padding:0}
+.abend-bild{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:end center;overflow:hidden;color:#fbf8f1}
+.abend-bild picture,.abend-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.abend-bild img{transform:scale(1.08);transition:transform 6s var(--ease)}
+.abend-bild.in img{transform:none}
+.abend-bild::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.25) 0%,rgba(20,16,12,0) 30%,rgba(20,16,12,.25) 55%,rgba(20,16,12,.84) 100%)}
+.abend-titel{position:relative;z-index:1;padding:0 1.2rem clamp(3.5rem,10vh,6rem);text-shadow:0 1px 22px rgba(20,16,12,.6)}
+.abend-titel .eyebrow{margin-bottom:1.2rem}
+.abend-titel h2{font-size:clamp(3rem,9vw,6.2rem);line-height:1;margin-bottom:.4em}
+.abend-titel h2 i{color:#d9c39a}
+.abend-datum{font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(251,248,241,.85)}
+.abend-text{width:min(1120px,calc(100% - 2.4rem));margin:0 auto;padding:clamp(4.5rem,11vw,8rem) 0 0}
 .e-facts{margin-top:3.6rem}
 .e-facts small{display:block;font:300 .95rem/1.5 var(--sans);color:var(--soft);margin-top:.2rem}
 .e-actions{margin-top:2.4rem}
 .e-actions .btn{color:var(--ink)}
 .e-actions .btn:hover{background:var(--ink);color:var(--paper)}
-@media(prefers-reduced-motion:reduce){.e-hero img{animation:none}}
+.essen-wahl{border:0;display:flex;flex-direction:column;gap:1.1rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.essen-wahl legend{float:left;width:100%;margin-bottom:1.1rem;font:italic 400 1.35rem/1.3 var(--serif);color:var(--ink)}
+.essen-wahl legend+*{clear:both}
+@media(prefers-reduced-motion:reduce){.abend-bild img{transform:none;transition:none}}
 
 /* Bewegung reduziert: geöffneter Brief, Karte liegt bereits oben */
 .reduce .hero{height:100vh;height:100svh}
