@@ -130,6 +130,11 @@
      bleibt bis i + .4 und legt sich bis i + .95 auf den Stapel. */
   const DIM = .58;
   let shown = -1, yearOn = '';
+  // Nur schreiben, was sich ändert: Die ruhenden Abzüge bleiben dann unberührt
+  // und der Browser muss sie nicht neu zeichnen (wichtig auf dem Handy).
+  const put = (el, k, v) => { if (el['_' + k] !== v){ el['_' + k] = v; el.style[k] = v; } };
+  const putVar = (el, k, v) => { if (el['_' + k] !== v){ el['_' + k] = v; el.style.setProperty(k, v); } };
+  const r3 = v => Math.round(v * 1000) / 1000;
   function render(t){
     if (!L) return;
     const { H, fx, fy, rest } = L;
@@ -144,50 +149,63 @@
       const a = l > 0 ? mid : from, b = l > 0 ? rest[i] : mid, k = l > 0 ? l : e;
       const x = mix(a.x, b.x, k), y = mix(a.y, b.y, k) - (l > 0 ? Math.sin(l * Math.PI) * 30 : 0);
       const rot = mix(a.r, b.r, k), s = mix(a.s, b.s, k);
-      p.style.transform = `translate(${x - p._w / 2}px,${y - p._h / 2}px) rotate(${rot}deg) scale(${s})`;
-      p.style.visibility = e > 0 ? 'visible' : 'hidden';
+      put(p, 'transform', `translate(${r3(x - p._w / 2)}px,${r3(y - p._h / 2)}px) rotate(${r3(rot)}deg) scale(${r3(s)})`);
+      put(p, 'visibility', e > 0 ? 'visible' : 'hidden');
       const front = e > 0 && l < 1;
-      p.style.zIndex = front ? 100 + i : i;
-      p.style.setProperty('--dim', (front ? l : (e > 0 ? 1 : 0)) * DIM * (1 - end));
-      p.style.setProperty('--lift', front ? 1 - l : 0);
-      p.tabIndex = (front && l < .5) || end > .9 ? 0 : -1;
+      put(p, 'zIndex', String(front ? 100 + i : i));
+      putVar(p, '--dim', String(r3((front ? l : (e > 0 ? 1 : 0)) * DIM * (1 - end))));
+      putVar(p, '--lift', String(r3(front ? 1 - l : 0)));
+      const ti = (front && l < .5) || end > .9 ? 0 : -1;
+      if (p.tabIndex !== ti) p.tabIndex = ti;
       if (e > .5 && l < .5) focus = i;
       const c = caps[i];
       const o = clamp((t - (i - .25)) / .3) * (1 - clamp((t - (i + .35)) / .25));
-      c.style.opacity = o;
-      c.style.transform = `translateY(${(1 - Math.min(1, clamp((t - (i - .25)) / .3))) * 14}px)`;
-      c.style.visibility = o > 0 ? 'visible' : 'hidden';
+      put(c, 'opacity', String(r3(o)));
+      put(c, 'transform', `translateY(${r3((1 - Math.min(1, clamp((t - (i - .25)) / .3))) * 14)}px)`);
+      put(c, 'visibility', o > 0 ? 'visible' : 'hidden');
     });
-    veil.style.opacity = clamp(t + .6) * (1 - end);
+    put(veil, 'opacity', String(r3(clamp(t + .6) * (1 - end))));
     const n = clamp((t - (N - .25)) / .4);
-    note.style.opacity = n;
-    note.style.transform = `translate(-50%,-50%) translateY(${(1 - ease(n)) * 26}px) rotate(${(1 - ease(n)) * 3 - 1}deg)`;
-    note.style.visibility = n > 0 ? 'visible' : 'hidden';
+    put(note, 'opacity', String(r3(n)));
+    put(note, 'transform', `translate(-50%,-50%) translateY(${r3((1 - ease(n)) * 26)}px) rotate(${r3((1 - ease(n)) * 3 - 1)}deg)`);
+    put(note, 'visibility', n > 0 ? 'visible' : 'hidden');
     const j = M[clamp(Math.round(t), 0, N - 1)].j;
     if (j !== yearOn){ yearOn = j; yearBtns.forEach(b => b.classList.toggle('on', b.dataset.j === j)); }
     if (focus !== shown) shown = focus;
   }
 
-  let cur = 0, target = 0, raf = 0, active = false;
+  let cur = 0, target = 0, raf = 0, near = false;
   function tick(){
     cur += (target - cur) * .14;
     if (Math.abs(target - cur) < .0015) cur = target;
     render(cur);
     raf = cur !== target ? requestAnimationFrame(tick) : 0;
   }
+  /* Der Stand wird bei jedem Scrollen mitgeführt, gezeichnet nur in der Nähe.
+     Kommt die Geschichte nach einem Sprung ins Bild (Neuladen am Seitenende,
+     schnelles Ziehen am Scrollbalken), steht sie sofort richtig, statt alle
+     Bilder im Schnelldurchlauf nachzuholen. */
   function onScroll(){
-    if (!active || reduce) return;
-    target = progress();
+    if (reduce) return;
+    const r = story.getBoundingClientRect(), war = near;
+    near = r.bottom > -150 && r.top < innerHeight + 150;
+    target = clamp(-r.top / UNIT(), -1, N + .55);
+    if (!near) return;
+    if (!war && Math.abs(target - cur) > .5){
+      if (raf){ cancelAnimationFrame(raf); raf = 0; }
+      render(cur = target);
+      return;
+    }
     if (!raf) raf = requestAnimationFrame(tick);
   }
   if (!reduce){
-    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) onScroll(); }, { rootMargin: '100px 0px' }).observe(story);
     addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('pageshow', onScroll);
     // nur bei echter Größenänderung der Bühne neu legen (nicht bei der Adressleiste)
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
       if (stage.clientWidth !== SW || stage.clientHeight !== SH) layout();
     }, 120); });
-    layout();
+    layout(); onScroll();
   }
 
   /* Jahre anspringen */

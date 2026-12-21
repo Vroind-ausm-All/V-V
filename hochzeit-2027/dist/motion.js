@@ -83,8 +83,10 @@
     seeking = true;
     if ('fastSeek' in film && Math.abs(film.currentTime - t) > .5) film.fastSeek(t); else film.currentTime = t;
   }
-  film.addEventListener('seeked', () => { seeking = false; });
-  film.addEventListener('loadedmetadata', () => { seeking = false; film.pause(); });
+  // drawn = zuletzt gezeichneter Stand; NaN erzwingt neues Zeichnen
+  let drawn = NaN;
+  film.addEventListener('seeked', () => { seeking = false; drawn = NaN; });
+  film.addEventListener('loadedmetadata', () => { seeking = false; film.pause(); drawn = NaN; });
 
   /* Ablauf
      0   – .50  Film: Siegel schmilzt, Band löst sich, Klappe öffnet sich
@@ -128,12 +130,14 @@
     target = progress();
     shown += (target - shown) * (reduce ? 1 : .14);
     if (Math.abs(target - shown) < .0005) shown = target;
-    render(shown);
+    // nur zeichnen, wenn sich etwas ändert – sonst ruht der Brief (auch
+    // während man weiter unten in der Fotogeschichte ist)
+    if (shown !== drawn){ drawn = shown; render(shown); }
     requestAnimationFrame(frame);
   }
 
   if (reduce) document.documentElement.classList.add('reduce');
   measure(); pickCut();
-  addEventListener('resize', () => { measure(); pickCut(); });
+  addEventListener('resize', () => { measure(); pickCut(); drawn = NaN; });
   requestAnimationFrame(frame);
 })();
