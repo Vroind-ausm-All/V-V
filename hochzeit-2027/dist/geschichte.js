@@ -66,13 +66,18 @@
 
   if (reduce){ story.classList.add('static'); loadAll(); }
 
-  /* Lage aller Abzüge, neu bei jeder Größenänderung */
-  const UNIT = () => innerHeight * (innerWidth < 760 ? .46 : .52);   // Scrollweg je Bild
+  /* Lage aller Abzüge, neu bei jeder Größenänderung.
+     Gemessen wird die Bühne (100svh), nicht das Fenster: Auf dem Handy fährt
+     beim Hochscrollen die Adressleiste ein, innerHeight ändert sich – die Bühne
+     nicht. Sonst springt die Geschichte dabei um ein, zwei Bilder. */
+  let SW = 0, SH = 0;
+  const UNIT = () => SH * (SW < 760 ? .46 : .52);   // Scrollweg je Bild
   let L = null;
   function rand(seed){ let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
   function layout(){
     if (reduce) return;
-    const W = stage.clientWidth, H = stage.clientHeight, mob = W < 760;
+    SW = stage.clientWidth; SH = stage.clientHeight;
+    const W = SW, H = SH, mob = W < 760;
     story.style.height = (N + .55) * UNIT() + H + 'px';
     const want = W / H < .8 ? 'assets/tisch-hoch.webp' : 'assets/tisch-quer.webp';
     if (!table.src.endsWith(want)) table.src = want;
@@ -178,7 +183,10 @@
   if (!reduce){
     new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) onScroll(); }, { rootMargin: '100px 0px' }).observe(story);
     addEventListener('scroll', onScroll, { passive: true });
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+    // nur bei echter Größenänderung der Bühne neu legen (nicht bei der Adressleiste)
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
+      if (stage.clientWidth !== SW || stage.clientHeight !== SH) layout();
+    }, 120); });
     layout();
   }
 

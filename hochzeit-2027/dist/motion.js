@@ -15,6 +15,13 @@
   const card = document.getElementById('card');
   const shade = document.getElementById('shade');
   const hint = document.getElementById('hint');
+  const stage = hero.querySelector('.stage');
+
+  /* Maße der Bühne (100svh) statt des Fensters: Auf dem Handy ändert die
+     Adressleiste beim Scrollen innerHeight, die Bühne bleibt gleich hoch.
+     Film und Karte liegen in der Bühne, also wird auch dort gerechnet. */
+  let VW = innerWidth, VH = innerHeight;
+  function measure(){ VW = stage.clientWidth || innerWidth; VH = stage.clientHeight || innerHeight; }
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -35,7 +42,7 @@
   const ext = film.canPlayType('video/mp4; codecs="avc1.640028"') ? '.mp4' : '.webm';
   let cut = null;
   function pickCut(){
-    const next = innerWidth / innerHeight < .8 ? CUTS.hoch : CUTS.quer;
+    const next = VW / VH < .8 ? CUTS.hoch : CUTS.quer;
     if (next === cut) return;
     cut = next;
     plate.src = `assets/brief-${cut.name}-leer.webp`;
@@ -56,7 +63,7 @@
 
   /* Bildanteile → Bildschirmpunkte (object-fit: cover) */
   function toScreen([x, y, w, h]){
-    const vw = innerWidth, vh = innerHeight;
+    const vw = VW, vh = VH;
     const s = Math.max(vw / cut.w, vh / cut.h);
     const dw = cut.w * s, dh = cut.h * s, ox = (vw - dw) / 2, oy = (vh - dh) / 2;
     return { x: ox + x * dw, y: oy + y * dh, w: w * dw, h: h * dh };
@@ -66,7 +73,7 @@
   /* Scroll → Fortschritt; weich nachgeführt für ruhige Bewegung */
   let target = 0, shown = 0, seeking = false;
   function progress(){
-    const budget = Math.max(1, hero.offsetHeight - innerHeight);
+    const budget = Math.max(1, hero.offsetHeight - VH);
     return clamp((scrollY - hero.offsetTop) / budget);
   }
 
@@ -96,14 +103,14 @@
     const [cx, cy, cw, ch] = cut.card;
     const inside = toScreen(cut.card);
     const out = toScreen([cx, cut.lip - ch - .012, cw, ch]);
-    const fin = Math.min(720, innerWidth * .88, innerHeight * .64 * 1.42);
+    const fin = Math.min(720, VW * .88, VH * .64 * 1.42);
     const center = { w: fin, h: fin / 1.42 };
-    center.x = (innerWidth - center.w) / 2; center.y = (innerHeight - center.h) / 2;
+    center.x = (VW - center.w) / 2; center.y = (VH - center.h) / 2;
 
     const rise = reduce ? 1 : ease(span(.52, .73, p));
     const come = reduce ? 1 : ease(span(.73, .95, p));
     const r = come > 0 ? mix(out, center, come) : mix(inside, out, rise);
-    if (come > 0) r.y -= Math.sin(come * Math.PI) * innerHeight * .04;
+    if (come > 0) r.y -= Math.sin(come * Math.PI) * VH * .04;
     card.classList.toggle('front', reduce || come > 0);
 
     card.style.width = center.w + 'px';
@@ -126,7 +133,7 @@
   }
 
   if (reduce) document.documentElement.classList.add('reduce');
-  pickCut();
-  addEventListener('resize', pickCut);
+  measure(); pickCut();
+  addEventListener('resize', () => { measure(); pickCut(); });
   requestAnimationFrame(frame);
 })();
