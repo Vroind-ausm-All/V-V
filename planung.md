@@ -24,7 +24,7 @@ Geklärt: Zu- und Absagen kommen per E-Mail.
 - [ ] Gästeliste mit „Essen ja/nein“ anlegen, persönliche Links erzeugen
 - [ ] Cloudflare und Resend einrichten, einmal mit und einmal ohne Essen zusagen
 - [ ] Versandkarten mit persönlichem QR-Code drucken, Umschläge C6, verschicken
-- [ ] Rückmeldefrist: 10. Januar 2027 (Vorschlag, bei Versand nach Weihnachten lieber eine Woche später)
+- [ ] Rückmeldefrist: 17. Januar 2027
 - [ ] Ringe auswählen (nicht im Beispielbudget enthalten)
 
 ### Januar 2027

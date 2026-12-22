@@ -183,7 +183,7 @@ Alle Angaben stehen in `dist/config.js`.
 
 - `ort.name`, `ort.adresse`, `ort.karte`: Standesamt und Adresse, optional ein eigener Kartenlink.
 - `rueckmeldung.email` oder `rueckmeldung.whatsapp`: Nur für die Fassung ohne Server, dann gibt es Knöpfe zum direkten Senden. Auf Cloudflare geht die Zusage automatisch per E-Mail raus.
-- `rueckmeldung.bis`: Frist, derzeit der Vorschlag 10. Januar 2027.
+- `rueckmeldung.bis`: Frist, derzeit 17. Januar 2027.
 - `variante`: nur für Vorschauen ohne Server (`'essen'` zeigt die Fassung mit Essen). Auf der echten Seite `null` lassen.
 - Essen im Cavallino: Uhrzeit, Adresse und Kartenlink oben in `dist/essen/abend.html` (`data-beginn`, `data-ende`, `data-adresse`, `data-karte`). Solange sie leer sind, steht dort „folgt“.
 

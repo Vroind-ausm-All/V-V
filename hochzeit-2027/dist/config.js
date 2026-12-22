@@ -18,7 +18,7 @@ window.HOCHZEIT = {
   },
 
   rueckmeldung: {
-    bis: '10. Januar 2027',  // Vorschlag – bei Bedarf anpassen
+    bis: '17. Januar 2027',  // gilt für Website und Druckkarten
     email: null,             // z. B. 'wir@example.de' → öffnet das Mailprogramm
     whatsapp: null           // internationale Nummer ohne +, z. B. '491701234567'
   },
