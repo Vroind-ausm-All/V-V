@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.dev.vars
+
+# Gästeliste: nicht ins Repo
+gaeste.csv
+gaeste.json
+links.csv
+
+# Persönliche Druckkarten (Namen und Links)
+hochzeit-2027/output/druck/Karten-persoenlich-*.pdf
+hochzeit-2027/output/druck/Eindruck-persoenlich-*.pdf

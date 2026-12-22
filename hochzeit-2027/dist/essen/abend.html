@@ -1,0 +1,56 @@
+<!-- Einladung mit Essen: Diese Teile sieht nur, wer auch zum Essen eingeladen ist.
+     app.js setzt sie in die Einladung ein (data-slot sagt, wohin).
+     Auf Cloudflare liefert functions/essen/_middleware.js diese Datei nur mit
+     einem persönlichen Link (?k=CODE) aus, der in der Gästeliste „Essen: ja“ hat.
+
+     Angaben zum Abend hier eintragen, sobald sie feststehen:
+       data-beginn   Beginn, z. B. 2027-02-12T13:30:00+01:00
+       data-ende     Ende,   z. B. 2027-02-12T17:00:00+01:00
+       data-adresse  z. B. Musterstraße 1 | 70173 Stuttgart
+       data-karte    optional: Link zu Google/Apple Maps
+     Solange sie leer sind, steht dort „folgt“, Route und Kalender bleiben aus. -->
+
+<p data-slot="karte" class="card-plus">danach Essen im Cavallino</p>
+
+<a data-slot="nav" href="#abend">Der Abend</a>
+
+<a data-slot="tag" class="weiter" href="#abend">
+  <span class="weiter-k">Für euch geht es danach weiter</span>
+  <span class="weiter-t">Essen im Cavallino</span>
+</a>
+
+<section data-slot="abend" id="abend" class="abend"
+  data-ort="Cavallino" data-adresse="" data-beginn="" data-ende="" data-karte="">
+  <div class="abend-bild">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/essen-hoch.webp">
+      <img src="assets/essen-quer.webp" alt="Festlich gedeckte Tafel bei Kerzenlicht" loading="lazy" decoding="async">
+    </picture>
+    <div class="abend-titel reveal">
+      <p class="eyebrow light">Für euch geht es weiter</p>
+      <h2>Essen im <i>Cavallino</i></h2>
+      <p class="abend-datum">Freitag, 12. Februar 2027</p>
+    </div>
+  </div>
+  <div class="abend-text reveal">
+    <p class="lede">Nach dem Sekt ziehen wir in kleiner Runde weiter – zu gutem Essen, langen Gesprächen und einem Glas mehr.</p>
+    <dl class="notes e-facts">
+      <div><dt>Wann</dt><dd data-e="zeit">Uhrzeit folgt</dd></div>
+      <div><dt>Wo</dt><dd>Cavallino<small data-e="adresse">Adresse folgt</small></dd></div>
+      <div><dt>Weg</dt><dd>Gemeinsam vom Sektempfang aus</dd></div>
+    </dl>
+    <div class="actions e-actions">
+      <a class="btn" data-e="route" href="#" target="_blank" rel="noopener" hidden>Route</a>
+      <a class="btn" data-e="kalender" href="#" target="_blank" rel="noopener" hidden>Google Kalender</a>
+    </div>
+  </div>
+</section>
+
+<fieldset data-slot="zusage" class="essen-wahl" hidden>
+  <legend>Und zum Essen im Cavallino?</legend>
+  <div class="choice" role="radiogroup" aria-label="Seid ihr beim Essen dabei?">
+    <label><input type="radio" name="essen" value="ja"><span>Wir essen mit</span></label>
+    <label><input type="radio" name="essen" value="nein"><span>Leider nicht</span></label>
+  </div>
+  <label class="field" data-e="hinweise" hidden><span>Essen <em>vegetarisch, Allergien, Wünsche</em></span><textarea name="hinweise" rows="2"></textarea></label>
+</fieldset>

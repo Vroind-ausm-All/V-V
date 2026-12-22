@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Versandkarte · Vasco &amp; Viktoria</title>
+<!--
+  Versandkarte A6 hoch (105 × 148 mm), Vorder- und Rückseite.
+  Auf der Rückseite ist ein Feld für den QR-Code und den Link zur Einladung.
+
+  Im Browser öffnen, oben einstellen, dann Drucken (100 %, ohne Ränder).
+  Oder per Adresse:
+    ?variante=sekt | essen   Einladung nur zum Sektempfang oder mit Essen
+    &format=a6 | a4          a6: eine Karte je Seite mit 3 mm Beschnitt (Druckerei)
+                             a4: zwei Karten auf A4 quer mit Schnittmarken (zuhause)
+    &link=https://…          QR-Code und Link für alle Karten gleich
+    &anrede=Liebe Oma,       Anrede auf der Rückseite
+  Für persönliche Karten: links.csv aus tools/gaeste.mjs oben laden
+  oder tools/karten.mjs nutzen (macht die PDFs automatisch).
+-->
+<link rel="stylesheet" href="fonts/druck.css">
+<style>
+  :root{
+    --ink:#2b2e27; --soft:#5d6058; --sage:#6c8166; --gold:#a8844c;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+    --b:3mm;                       /* Beschnitt */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#d9d3c7}
+  body{font-family:var(--sans);font-weight:300;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  /* Seiten */
+  .seite{position:relative;overflow:hidden;background:#fff;break-after:page;page-break-after:always}
+  .seite:last-child{break-after:auto;page-break-after:auto}
+  .a6 .seite{width:111mm;height:154mm}
+  .a4 .seite{width:297mm;height:210mm}
+  .karte{position:absolute;width:111mm;height:154mm;overflow:hidden;background:#fff}
+  .a6 .karte{left:0;top:0}
+  .a4 .karte.l{left:37.5mm;top:28mm}
+  .a4 .karte.r{left:148.5mm;top:28mm}
+  .trim{position:absolute;left:var(--b);top:var(--b);width:105mm;height:148mm}
+
+  /* Vorderseite */
+  .ecke{position:absolute;pointer-events:none}
+  .ecke.o{left:0;top:0;width:66mm}
+  .ecke.u{right:-1mm;bottom:-2mm;width:40mm}
+  .mitte{position:absolute;left:10mm;right:10mm;top:52mm;bottom:24mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .kicker{font-size:6.4pt;letter-spacing:.44em;text-transform:uppercase;color:var(--sage);margin-right:-.44em}
+  h1{font:400 31pt/1 var(--serif);margin:4.2mm 0 3.6mm;display:flex;flex-direction:column;align-items:center}
+  h1 i{font-size:.56em;line-height:1.15;color:var(--gold)}
+  .regel{display:block;width:16mm;height:.25mm;background:var(--gold);margin:0 auto 3.6mm}
+  .datum{font:italic 400 13.5pt/1.25 var(--serif)}
+  .stadt{font-size:6.4pt;letter-spacing:.34em;text-transform:uppercase;color:var(--soft);margin-top:2.2mm;margin-right:-.34em}
+
+  /* Rückseite */
+  .zweig{position:absolute;left:50%;top:9mm;width:46mm;transform:translateX(-50%)}
+  .hinten .inhalt{position:absolute;left:12mm;right:12mm;top:19mm;bottom:45mm;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .anrede{font:italic 400 14pt/1.3 var(--serif);min-height:1.3em}
+  .text{font:400 11pt/1.4 var(--serif);color:var(--soft);margin-top:1.6mm;text-wrap:balance}
+  .ablauf{margin:6mm auto 0;width:70mm;border-top:.2mm solid rgba(43,46,39,.16)}
+  .ablauf div{display:grid;grid-template-columns:17mm 1fr;align-items:baseline;text-align:left;padding:2.3mm 0;border-bottom:.2mm solid rgba(43,46,39,.16)}
+  .ablauf dt{font:400 14pt/1 var(--serif);font-variant-numeric:lining-nums}
+  .ablauf dt.wort{font:italic 400 11pt/1 var(--serif);color:var(--gold)}
+  .ablauf dd{font:400 11pt/1.2 var(--serif)}
+  .ablauf small{display:block;font:300 6.2pt/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:.6mm}
+  .adresse{font-size:6.6pt;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:3.4mm}
+
+  .qr-zeile{position:absolute;left:12mm;right:12mm;bottom:11mm;display:flex;align-items:center;gap:5mm}
+  .qr-feld{position:relative;flex:none;width:29mm;height:29mm;display:grid;place-items:center}
+  .qr-feld i{position:absolute;width:3.2mm;height:3.2mm;border:0 solid var(--gold)}
+  .qr-feld i:nth-child(1){left:0;top:0;border-width:.25mm 0 0 .25mm}
+  .qr-feld i:nth-child(2){right:0;top:0;border-width:.25mm .25mm 0 0}
+  .qr-feld i:nth-child(3){left:0;bottom:0;border-width:0 0 .25mm .25mm}
+  .qr-feld i:nth-child(4){right:0;bottom:0;border-width:0 .25mm .25mm 0}
+  .qr{width:24mm;height:24mm}
+  .qr svg{display:block;width:100%;height:100%}
+  .qr-text{flex:1;text-align:left}
+  .qr-k{font:italic 400 12pt/1.2 var(--serif)}
+  .qr-s{font:400 9pt/1.35 var(--serif);color:var(--soft);margin-top:1mm;text-wrap:balance}
+  .link{font-size:6.4pt;letter-spacing:.04em;color:var(--ink);margin-top:2mm;word-break:break-all;min-height:3mm;border-bottom:.2mm solid transparent}
+  .link:empty{border-bottom-color:rgba(43,46,39,.3);width:44mm}
+  .frist{font-size:6pt;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);margin-top:2.4mm}
+
+  /* Schnittmarken (A4) */
+  .marke{position:absolute;background:#555}
+
+  /* Bildschirm: Werkzeugleiste, Seiten mit Schatten */
+  .werkzeug{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;padding:.8rem 1.2rem;background:#f6f2ea;border-bottom:1px solid #cfc7b8;font:400 14px/1.3 var(--sans)}
+  .werkzeug label{display:flex;gap:.4rem;align-items:center}
+  .werkzeug input[type=text]{width:22rem;max-width:60vw;padding:.3rem .4rem;font:inherit}
+  .werkzeug button{padding:.45rem 1rem;font:inherit;background:var(--ink);color:#fff;border:0;cursor:pointer}
+  .werkzeug .hinweis{flex-basis:100%;color:var(--soft);font-size:12.5px}
+  #bogen{display:flex;flex-direction:column;align-items:center;gap:10mm;padding:10mm}
+  .seite{box-shadow:0 2mm 8mm rgba(0,0,0,.18)}
+  @media print{
+    html{background:none}
+    .werkzeug{display:none}
+    #bogen{display:block;padding:0}
+    .seite{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="werkzeug" id="werkzeug">
+  <label>Variante
+    <select id="w-variante"><option value="sekt">Trauung &amp; Sekt</option><option value="essen">mit Essen</option></select>
+  </label>
+  <label>Format
+    <select id="w-format"><option value="a6">A6 mit Beschnitt (Druckerei)</option><option value="a4">2 Karten auf A4 (zuhause)</option></select>
+  </label>
+  <label>Link für alle <input type="text" id="w-link" placeholder="leer lassen = freies Feld"></label>
+  <label>Gästeliste <input type="file" id="w-liste" accept=".csv,text/csv"></label>
+  <button type="button" id="w-druck">Drucken</button>
+  <p class="hinweis" id="w-info">Drucken mit 100 % und ohne Ränder. A4: beidseitig, an der kurzen Kante wenden – vorher eine Probeseite drucken.</p>
+</div>
+
+<div id="bogen"></div>
+
+<template id="t-vorne">
+  <div class="karte vorne">
+    <img class="ecke o" src="assets/ecke-oben.webp" alt="">
+    <img class="ecke u" src="assets/ecke-unten.webp" alt="">
+    <div class="trim">
+      <div class="mitte">
+        <p class="kicker">Wir heiraten</p>
+        <h1>Vasco<i>&amp;</i>Viktoria</h1>
+        <span class="regel"></span>
+        <p class="datum">Freitag, 12. Februar 2027</p>
+        <p class="stadt">Stuttgart</p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="t-hinten">
+  <div class="karte hinten">
+    <div class="trim">
+      <img class="zweig" src="assets/zweig.webp" alt="">
+      <div class="inhalt">
+        <p class="anrede">Ihr Lieben,</p>
+        <p class="text" data-du="wir sagen Ja – und möchten diesen Tag mit dir feiern.">wir sagen Ja – und möchten diesen Tag mit euch feiern.</p>
+        <dl class="ablauf">
+          <div><dt>11:15</dt><dd>Trauung<small>der feierliche Moment</small></dd></div>
+          <div><dt>12:00</dt><dd>Sektempfang<small>für alle, direkt im Anschluss</small></dd></div>
+          <div data-essen><dt class="wort">danach</dt><dd>Essen im Cavallino<small data-du="für dich, in kleiner Runde">für euch, in kleiner Runde</small></dd></div>
+        </dl>
+        <p class="adresse">Standesamt | Eberhardstraße 6 | 70173 Stuttgart</p>
+      </div>
+      <div class="qr-zeile">
+        <div class="qr-feld"><i></i><i></i><i></i><i></i><div class="qr"></div></div>
+        <div class="qr-text">
+          <p class="qr-k" data-du="Deine Einladung">Eure Einladung</p>
+          <p class="qr-s" data-du="Alles Weitere und deine Zusage: einfach den Code scannen.">Alles Weitere und eure Zusage: einfach den Code scannen.</p>
+          <p class="link"></p>
+          <p class="frist">Antwort bis 17. Januar 2027</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="../dist/config.js"></script>
+<script src="qrcode.js"></script>
+<script>
+(function(){
+  'use strict';
+  const q = new URLSearchParams(location.search);
+  const $ = s => document.querySelector(s);
+  const S = {
+    variante: q.get('variante') === 'essen' ? 'essen' : 'sekt',
+    format: q.get('format') === 'a4' ? 'a4' : 'a6',
+    link: q.get('link') || '',
+    anrede: q.get('anrede') || ''
+  };
+  let liste = Array.isArray(window.KARTEN) ? window.KARTEN : null;   // von tools/karten.mjs
+
+  /* QR-Code als Vektor (bleibt im Druck gestochen scharf) */
+  function qrSvg(text){
+    const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
+    const n = qr.getModuleCount(), z = 0; let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + z} ${r + z}h1v1h-1z`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path fill="#1f221c" d="${d}"/></svg>`;
+  }
+
+  function vorne(){ return $('#t-vorne').content.firstElementChild.cloneNode(true); }
+  function hinten(k){
+    const el = $('#t-hinten').content.firstElementChild.cloneNode(true);
+    const C = window.HOCHZEIT || {}, ort = C.ort || {}, bis = (C.rueckmeldung || {}).bis;
+    if (ort.adresse) el.querySelector('.adresse').textContent = [ort.name, ort.adresse].filter(Boolean).join(' | ');
+    if (bis) el.querySelector('.frist').textContent = 'Antwort bis ' + bis;
+    if (!k.essen) el.querySelector('[data-essen]').remove();
+    if (k.personen === 1) el.querySelectorAll('[data-du]').forEach(e => { e.textContent = e.dataset.du; });
+    if (k.anrede) el.querySelector('.anrede').textContent = k.anrede.replace(/[,!]?\s*$/, ',');
+    if (k.link){
+      el.querySelector('.qr').innerHTML = qrSvg(k.link);
+      el.querySelector('.link').textContent = k.link.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    }
+    return el;
+  }
+
+  function seite(...karten){
+    const s = document.createElement('section'); s.className = 'seite';
+    karten.forEach((k, i) => { if (!k) return; if (S.format === 'a4') k.classList.add(i ? 'r' : 'l'); s.appendChild(k); });
+    if (S.format === 'a4') marken(s);
+    return s;
+  }
+
+  // Schnittmarken an den Kartenkanten (A4 quer, zwei Karten mit je 3 mm Beschnitt)
+  function marken(s){
+    const add = (l, t, w, h) => { const i = document.createElement('i'); i.className = 'marke';
+      Object.assign(i.style, { left: l + 'mm', top: t + 'mm', width: w + 'mm', height: h + 'mm' }); s.appendChild(i); };
+    const xs = [40.5, 145.5, 151.5, 256.5], ys = [31, 179];
+    xs.forEach(x => { add(x - .1, 20, .2, 6); add(x - .1, 184, .2, 6); });
+    ys.forEach(y => { add(29.5, y - .1, 6, .2); add(261.5, y - .1, 6, .2); });
+  }
+
+  function baue(){
+    document.documentElement.className = S.format;
+    let css = $('#seitenformat');
+    if (!css){ css = document.createElement('style'); css.id = 'seitenformat'; document.head.appendChild(css); }
+    css.textContent = `@page{size:${S.format === 'a4' ? '297mm 210mm' : '111mm 154mm'};margin:0}`;
+
+    const karten = liste && liste.length ? liste.map(g => ({ anrede: g.anrede, link: g.link, essen: g.essen, personen: g.personen }))
+      : [{ anrede: S.anrede, link: S.link, essen: S.variante === 'essen' }];
+    const bogen = $('#bogen'); bogen.innerHTML = '';
+    if (S.format === 'a6'){
+      karten.forEach(k => { bogen.appendChild(seite(vorne())); bogen.appendChild(seite(hinten(k))); });
+    } else {
+      // zwei Karten je Blatt; Rückseite gespiegelt, damit sie beim Wenden passt
+      for (let i = 0; i < karten.length; i += 2){
+        const a = karten[i], b = karten[i + 1];
+        bogen.appendChild(seite(vorne(), (b || !liste) ? vorne() : null));
+        bogen.appendChild(seite(b ? hinten(b) : (!liste ? hinten(a) : null), hinten(a)));
+      }
+    }
+    $('#w-info').textContent = (liste ? `${karten.length} persönliche Karten. ` : '') +
+      'Drucken mit 100 % und ohne Ränder.' + (S.format === 'a4' ? ' Beidseitig, an der kurzen Kante wenden – vorher eine Probeseite drucken.' : ' Seite 1 vorne, Seite 2 hinten; 3 mm Beschnitt rundum.');
+  }
+
+  // Gästeliste aus tools/gaeste.mjs (links.csv: Name;Anrede;Personen;Essen;Code;Link)
+  function leseCsv(text){
+    const rows = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim()).map(l => l.split(';').map(s => s.trim()));
+    const kopf = rows.shift().map(s => s.toLowerCase()), c = n => kopf.indexOf(n);
+    return rows.map(r => ({ name: r[c('name')] || '', anrede: r[c('anrede')] || '', essen: /^(ja|x|1|true)$/i.test(r[c('essen')] || ''), link: r[c('link')] || '', personen: parseInt(r[c('personen')], 10) || 0 }));
+  }
+
+  $('#w-variante').value = S.variante; $('#w-format').value = S.format; $('#w-link').value = S.link;
+  $('#w-variante').addEventListener('change', e => { S.variante = e.target.value; baue(); });
+  $('#w-format').addEventListener('change', e => { S.format = e.target.value; baue(); });
+  $('#w-link').addEventListener('input', e => { S.link = e.target.value.trim(); baue(); });
+  $('#w-liste').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(t => { liste = leseCsv(t); baue(); });
+  });
+  $('#w-druck').addEventListener('click', () => print());
+  baue();
+  window.KARTEN_BAUE = (daten, format) => { liste = daten; if (format) S.format = format; baue(); };
+})();
+</script>
+</body>
+</html>
