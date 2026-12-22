@@ -58,13 +58,13 @@ const csv = text => {
   const rows = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim()).map(l => l.split(';').map(s => s.trim()));
   const kopf = rows.shift().map(s => s.toLowerCase()), c = n => kopf.indexOf(n);
   if (c('link') < 0) throw new Error('links.csv braucht eine Spalte „Link“ (aus tools/gaeste.mjs)');
-  return rows.map(r => ({ anrede: r[c('anrede')] || '', essen: /^(ja|x|1|true)$/i.test(r[c('essen')] || ''), link: r[c('link')] || '' }));
+  return rows.map(r => ({ anrede: r[c('anrede')] || '', essen: /^(ja|x|1|true)$/i.test(r[c('essen')] || ''), link: r[c('link')] || '', personen: parseInt(r[c('personen')], 10) || 0 }));
 };
 
 // Erfundene Beispiele; einladung.example ist eine reservierte Platzhalter-Adresse
 const muster = [
-  { anrede: 'Liebe Anna, lieber Ben', essen: true, link: 'https://einladung.example/?k=a7m3qd' },
-  { anrede: 'Liebe Oma', essen: false, link: 'https://einladung.example/?k=r4tx9n' }
+  { anrede: 'Liebe Anna, lieber Ben', essen: true, personen: 2, link: 'https://einladung.example/?k=a7m3qd' },
+  { anrede: 'Liebe Oma', essen: false, personen: 1, link: 'https://einladung.example/?k=r4tx9n' }
 ];
 
 /* Aufträge: vorlage a6 (format a6 | a4) oder lang (modus karte | eindruck).
@@ -123,6 +123,33 @@ async function boxen(bytes, a, oben = true){
   }
   doc.setTitle(a.vorlage === 'lang' ? 'Einladungskarte DIN lang · Vasco & Viktoria' : 'Versandkarte · Vasco & Viktoria');
   doc.setCreator(a.vorlage === 'lang' ? 'druck/karte-din-lang.html' : 'druck/versandkarte.html');
+  return doc.save({ useObjectStreams: false });
+}
+
+/* Schrift und QR-Code nur mit Schwarz drucken statt aus vier Farben gemischt:
+   So bleiben feine Linien scharf, auch wenn die Druckplatten minimal versetzt sind.
+   Die RGB-Farben der Vorlage werden zu Graustufen, Ghostscript macht daraus reines K. */
+const nurSchwarz = { '2b2e27': '0', '1f221c': '0', '5d6058': '.35' };
+async function schwarz(bytes){
+  if (!pdfLib) return bytes;
+  const { PDFDocument, PDFRawStream, PDFName, decodePDFRawStream } = pdfLib;
+  const doc = await PDFDocument.load(bytes);
+  let n = 0;
+  for (const [ref, o] of doc.context.enumerateIndirectObjects()){
+    if (!(o instanceof PDFRawStream)) continue;
+    const typ = o.dict.get(PDFName.of('Subtype'));
+    if ((typ && typ !== PDFName.of('Form')) || o.dict.has(PDFName.of('Length1'))) continue;
+    let alt;
+    try { alt = Buffer.from(decodePDFRawStream(o).decode()).toString('latin1'); } catch { continue; }
+    const neu = alt.replace(/([\d.]+) ([\d.]+) ([\d.]+) (rg|RG)\b/g, (m, r, g, bl, op) => {
+      const hex = [r, g, bl].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+      if (!(hex in nurSchwarz)) return m;
+      n++; return `${nurSchwarz[hex]} ${op === 'rg' ? 'g' : 'G'}`;
+    });
+    if (neu !== alt) doc.context.assign(ref, doc.context.flateStream(Buffer.from(neu, 'latin1'),
+      Object.fromEntries(o.dict.entries().map(([k, v]) => [k.decodeText(), v]).filter(([k]) => !['Length', 'Filter', 'DecodeParms'].includes(k)))));
+  }
+  if (!n) console.warn('Hinweis: keine Schriftfarbe gefunden, der Text bleibt vierfarbig.');
   return doc.save({ useObjectStreams: false });
 }
 
@@ -189,7 +216,7 @@ for (const a of auftraege){
   let pdf = await boxen(await page.pdf({ preferCSSPageSize: true, printBackground: true }), a);
   let art = 'RGB';
   if (a.cmyk && gs && profil){
-    pdf = alsPdfX(pdf, 'Einladungskarte DIN lang · Vasco & Viktoria');
+    pdf = alsPdfX(await schwarz(pdf), 'Einladungskarte DIN lang · Vasco & Viktoria');
     art = 'CMYK, PDF/X-3';
   } else if (a.cmyk) ohneCmyk = true;
   writeFileSync(join(ziel, a.datei), pdf);

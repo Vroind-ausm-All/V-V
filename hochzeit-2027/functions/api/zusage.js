@@ -14,14 +14,15 @@ const jaNein = v => v === 'ja' ? 'ja' : v === 'nein' ? 'nein' : '';
 
 export async function onRequestPost({ request, env }){
   const origin = request.headers.get('Origin');
-  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ ok: false }, 403);
+  if (origin && origin !== new URL(request.url).origin) return json({ ok: false }, 403);
 
   let d;
   try { d = await request.json(); } catch { return json({ ok: false, fehler: 'format' }, 400); }
+  if (!d || typeof d !== 'object') return json({ ok: false, fehler: 'format' }, 400);
   if (d.website) return json({ ok: true });                       // Honigtopf gegen Spam
 
   const g = gast(env, d.k);
-  const name = clean(d.name, 120) || (g && g.name) || '';
+  const name = clean(d.name, 120).replace(/\s+/g, ' ') || (g && g.name) || '';
   const kommt = jaNein(d.kommt);
   if (!name || !kommt) return json({ ok: false, fehler: 'angaben' }, 400);
 
@@ -52,18 +53,21 @@ export async function onRequestPost({ request, env }){
   // Kopie speichern (die neueste Antwort je Gast überschreibt die alte)
   if (env.ZUSAGEN){
     const key = `antwort:${g ? g.code : 'ohne-code:' + Date.now()}`;
-    await env.ZUSAGEN.put(key, JSON.stringify({ code: g && g.code, name, kommt, personen, essen, hinweise, nachricht, zeit: new Date().toISOString() }));
+    // Ein Fehler im Speicher darf die E-Mail nicht verhindern
+    try { await env.ZUSAGEN.put(key, JSON.stringify({ code: g && g.code, name, kommt, personen, essen, hinweise, nachricht, zeit: new Date().toISOString() })); }
+    catch (e){ console.error('Speicher', e); }
   }
 
   if (!env.RESEND_API_KEY || !env.ZUSAGE_AN) return json({ ok: false, fehler: 'nicht-eingerichtet' }, 503);
-  const r = await fetch('https://api.resend.com/emails', {
+  let r;
+  try { r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: env.ZUSAGE_VON || 'Hochzeit V&V <onboarding@resend.dev>',
       to: [env.ZUSAGE_AN], subject: betreff, text
     })
-  });
-  if (!r.ok) return json({ ok: false, fehler: 'versand' }, 502);
+  }); } catch (e){ console.error('Resend', e); }
+  if (!r || !r.ok) return json({ ok: false, fehler: 'versand' }, 502);
   return json({ ok: true });
 }

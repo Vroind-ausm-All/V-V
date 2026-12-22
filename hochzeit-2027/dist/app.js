@@ -34,7 +34,9 @@
   $$('.reveal').forEach(el => io.observe(el));
 
   /* Countdown: nur Tage, ruhig */
-  const days = Math.ceil((new Date(C.beginn) - Date.now()) / 864e5);
+  // Kalendertage in Stuttgart, nicht Stunden: am Vortag heißt es immer „Morgen“
+  const tag = d => Date.parse(new Date(d).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }));
+  const days = Math.round((tag(C.beginn) - tag(Date.now())) / 864e5);
   $('#count').textContent = days > 1 ? `Noch ${days} Tage` : days === 1 ? 'Morgen ist es so weit' : days === 0 ? 'Heute' : '';
 
   /* Zusage */
@@ -108,14 +110,16 @@
   $$('.stepper button', form).forEach(b => b.addEventListener('click', () => {
     num.value = Math.min(maxP, Math.max(1, (parseInt(num.value, 10) || 1) + +b.dataset.step));
   }));
+  // Von Hand eingetippte Zahl auf die Eingeladenen begrenzen
+  num.addEventListener('change', () => { num.value = Math.min(maxP, Math.max(1, parseInt(num.value, 10) || 1)); });
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const name = form.name.value.trim(), kommt = form.kommt.value;
-    if (!name || !kommt){ out.innerHTML = '<p class="err">Bitte Namen eintragen und Ja oder Nein wählen.</p>'; return; }
+    if (!name || !kommt){ out.innerHTML = '<p class="err">Bitte Namen eintragen und Ja oder Nein wählen.</p>'; (name ? form.kommt[0] : form.name).focus(); return; }
     const essen = mitEssen && kommt === 'ja' ? form.essen.value : '';
-    if (mitEssen && kommt === 'ja' && !essen){ out.innerHTML = '<p class="err">Sagt uns bitte noch, ob ihr zum Essen bleibt.</p>'; return; }
+    if (mitEssen && kommt === 'ja' && !essen){ out.innerHTML = '<p class="err">Sagt uns bitte noch, ob ihr zum Essen bleibt.</p>'; form.essen[0].focus(); return; }
     const personen = kommt === 'ja' ? (parseInt(num.value, 10) || 1) : 0;
     const hinweise = essen === 'ja' ? form.hinweise.value.trim() : '';
     const btn = form.querySelector('[type=submit]');
@@ -154,7 +158,7 @@
     if (navigator.share && !embedded) btns.push('<button type="button" class="btn" id="rsvp-share">Teilen</button>');
     btns.push('<button type="button" class="btn" id="rsvp-copy">Kopieren</button>');
     const direct = rs.email || rs.whatsapp;
-    out.innerHTML = `<strong>${dank}</strong>
+    out.innerHTML = `<strong>Fast geschafft – eure Antwort ist noch nicht bei uns.</strong>
       <p>${copied ? 'Eure Antwort ist kopiert. ' : ''}${direct ? 'Schickt sie uns mit einem Klick:' : 'Schickt sie uns einfach als Nachricht:'}</p>
       ${direct ? '' : `<pre>${esc(text)}</pre>`}${rs.email ? `<p>${esc(rs.email)}</p>` : ''}
       <div class="row">${btns.join('')}</div>`;

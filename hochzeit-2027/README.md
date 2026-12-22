@@ -100,6 +100,8 @@ Druckdaten:
 - Datenformat 105 × 216 mm: 3 mm Beschnitt rundum (so verlangt es z. B. WIRmachenDRUCK), keine Schnittmarken. Endformat und Beschnitt sind als TrimBox und BleedBox eingetragen.
 - Alle Texte halten mindestens 11 mm Abstand zur Schnittkante. Die Zweige laufen in den Beschnitt.
 - PDF/X-3 in CMYK, Profil ISO Coated v2 300 % (ECI), FOGRA39, das Standardprofil vieler Online-Druckereien (z. B. Flyeralarm). Höchster Farbauftrag 285 %.
+- Schrift und QR-Code drucken nur mit Schwarz (K), nicht vierfarbig gemischt. Das hält kleine Schrift scharf.
+- Adresse und Antwortfrist kommen aus `dist/config.js`. Nach einer Änderung dort die PDFs neu erzeugen. Bei Haushalten mit einer Person steht der Text in der Du-Form.
 - Weiß bleibt unbedruckt, die Karte bekommt also die Farbe des Papiers.
 - Bilder verlustfrei mit 380–520 ppi. Schriften als TrueType eingebettet.
 

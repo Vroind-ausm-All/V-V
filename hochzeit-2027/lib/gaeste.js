@@ -11,7 +11,7 @@ export function liste(env){
 export function gast(env, code){
   const k = String(code || '').trim().toLowerCase();
   if (!/^[a-z0-9-]{3,32}$/.test(k)) return null;
-  const g = liste(env)[k];
+  const alle = liste(env), g = Object.hasOwn(alle, k) ? alle[k] : null;
   return g ? { code: k, ...g } : null;
 }
 

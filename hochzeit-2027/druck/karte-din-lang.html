@@ -8,7 +8,7 @@
 <!--
   Einladungskarte DIN lang hoch (99 × 210 mm), Vorder- und Rückseite.
   Für die Druckerei: Seite 1 vorne, Seite 2 hinten, Beschnitt rundum,
-  keine Schnittmarken. Inhalte halten mindestens 6 mm Abstand zur Schnittkante.
+  keine Schnittmarken. Inhalte halten mindestens 11 mm Abstand zur Schnittkante.
 
   Druckfertige PDFs (CMYK, PDF/X-3) macht tools/karten.mjs.
   Im Browser zum Ansehen und Ausprobieren, per Adresse:
@@ -138,18 +138,18 @@
       <img class="zweig blass" src="assets/zweig-druck.png" alt="">
       <div class="inhalt blass">
         <p class="anrede">Ihr Lieben,</p>
-        <p class="text">wir sagen Ja – und möchten diesen Tag mit euch feiern.</p>
+        <p class="text" data-du="wir sagen Ja – und möchten diesen Tag mit dir feiern.">wir sagen Ja – und möchten diesen Tag mit euch feiern.</p>
         <dl class="ablauf">
-          <div><dt>11:15</dt><dd>Trauung<small>im Standesamt</small></dd></div>
+          <div><dt>11:15</dt><dd>Trauung<small>der feierliche Moment</small></dd></div>
           <div><dt>12:00</dt><dd>Sektempfang<small>für alle, direkt im Anschluss</small></dd></div>
-          <div data-essen><dt class="wort">danach</dt><dd>Essen im Cavallino<small>für euch, in kleiner Runde</small></dd></div>
+          <div data-essen><dt class="wort">danach</dt><dd>Essen im Cavallino<small data-du="für dich, in kleiner Runde">für euch, in kleiner Runde</small></dd></div>
         </dl>
-        <p class="adresse">Eberhardstraße 6 | 70173 Stuttgart</p>
+        <p class="adresse">Standesamt | Eberhardstraße 6 | 70173 Stuttgart</p>
       </div>
       <span class="zier blass"></span>
       <div class="qr-block">
-        <p class="qr-k blass">Eure Einladung</p>
-        <p class="qr-s blass">Alles Weitere und eure Zusage: einfach den Code scannen.</p>
+        <p class="qr-k blass" data-du="Deine Einladung">Eure Einladung</p>
+        <p class="qr-s blass" data-du="Alles Weitere und deine Zusage: einfach den Code scannen.">Alles Weitere und eure Zusage: einfach den Code scannen.</p>
         <div class="qr-feld"><i class="blass"></i><i class="blass"></i><i class="blass"></i><i class="blass"></i><div class="qr"></div></div>
         <p class="link"></p>
         <p class="frist blass">Antwort bis 10. Januar 2027</p>
@@ -158,6 +158,7 @@
   </section>
 </template>
 
+<script src="../dist/config.js"></script>
 <script src="qrcode.js"></script>
 <script>
 (function(){
@@ -186,7 +187,11 @@
   const vorne = () => $('#t-vorne').content.firstElementChild.cloneNode(true);
   function hinten(k){
     const el = $('#t-hinten').content.firstElementChild.cloneNode(true);
+    const C = window.HOCHZEIT || {}, ort = C.ort || {}, bis = (C.rueckmeldung || {}).bis;
+    if (ort.adresse) el.querySelector('.adresse').textContent = [ort.name, ort.adresse].filter(Boolean).join(' | ');
+    if (bis) el.querySelector('.frist').textContent = 'Antwort bis ' + bis;
     if (!k.essen) el.querySelector('[data-essen]').remove();
+    if (k.personen === 1) el.querySelectorAll('[data-du]').forEach(e => { e.textContent = e.dataset.du; });
     if (k.anrede) el.querySelector('.anrede').textContent = k.anrede.replace(/[,!]?\s*$/, ',');
     if (k.link){
       el.querySelector('.qr').innerHTML = qrSvg(k.link);
@@ -222,7 +227,7 @@
   function leseCsv(text){
     const rows = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim()).map(l => l.split(';').map(s => s.trim()));
     const kopf = rows.shift().map(s => s.toLowerCase()), c = n => kopf.indexOf(n);
-    return rows.map(r => ({ anrede: r[c('anrede')] || '', essen: /^(ja|x|1|true)$/i.test(r[c('essen')] || ''), link: r[c('link')] || '' }));
+    return rows.map(r => ({ anrede: r[c('anrede')] || '', essen: /^(ja|x|1|true)$/i.test(r[c('essen')] || ''), link: r[c('link')] || '', personen: parseInt(r[c('personen')], 10) || 0 }));
   }
 
   $('#w-variante').value = S.variante; $('#w-modus').value = S.modus;

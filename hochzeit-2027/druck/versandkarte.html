@@ -140,19 +140,19 @@
       <img class="zweig" src="assets/zweig.webp" alt="">
       <div class="inhalt">
         <p class="anrede">Ihr Lieben,</p>
-        <p class="text">wir sagen Ja – und möchten diesen Tag mit euch feiern.</p>
+        <p class="text" data-du="wir sagen Ja – und möchten diesen Tag mit dir feiern.">wir sagen Ja – und möchten diesen Tag mit euch feiern.</p>
         <dl class="ablauf">
-          <div><dt>11:15</dt><dd>Trauung<small>im Standesamt</small></dd></div>
+          <div><dt>11:15</dt><dd>Trauung<small>der feierliche Moment</small></dd></div>
           <div><dt>12:00</dt><dd>Sektempfang<small>für alle, direkt im Anschluss</small></dd></div>
-          <div data-essen><dt class="wort">danach</dt><dd>Essen im Cavallino<small>für euch, in kleiner Runde</small></dd></div>
+          <div data-essen><dt class="wort">danach</dt><dd>Essen im Cavallino<small data-du="für dich, in kleiner Runde">für euch, in kleiner Runde</small></dd></div>
         </dl>
-        <p class="adresse">Eberhardstraße 6 · 70173 Stuttgart</p>
+        <p class="adresse">Standesamt | Eberhardstraße 6 | 70173 Stuttgart</p>
       </div>
       <div class="qr-zeile">
         <div class="qr-feld"><i></i><i></i><i></i><i></i><div class="qr"></div></div>
         <div class="qr-text">
-          <p class="qr-k">Eure Einladung</p>
-          <p class="qr-s">Alles Weitere und eure Zusage: einfach den Code scannen.</p>
+          <p class="qr-k" data-du="Deine Einladung">Eure Einladung</p>
+          <p class="qr-s" data-du="Alles Weitere und deine Zusage: einfach den Code scannen.">Alles Weitere und eure Zusage: einfach den Code scannen.</p>
           <p class="link"></p>
           <p class="frist">Antwort bis 10. Januar 2027</p>
         </div>
@@ -161,6 +161,7 @@
   </div>
 </template>
 
+<script src="../dist/config.js"></script>
 <script src="qrcode.js"></script>
 <script>
 (function(){
@@ -186,7 +187,11 @@
   function vorne(){ return $('#t-vorne').content.firstElementChild.cloneNode(true); }
   function hinten(k){
     const el = $('#t-hinten').content.firstElementChild.cloneNode(true);
+    const C = window.HOCHZEIT || {}, ort = C.ort || {}, bis = (C.rueckmeldung || {}).bis;
+    if (ort.adresse) el.querySelector('.adresse').textContent = [ort.name, ort.adresse].filter(Boolean).join(' | ');
+    if (bis) el.querySelector('.frist').textContent = 'Antwort bis ' + bis;
     if (!k.essen) el.querySelector('[data-essen]').remove();
+    if (k.personen === 1) el.querySelectorAll('[data-du]').forEach(e => { e.textContent = e.dataset.du; });
     if (k.anrede) el.querySelector('.anrede').textContent = k.anrede.replace(/[,!]?\s*$/, ',');
     if (k.link){
       el.querySelector('.qr').innerHTML = qrSvg(k.link);
@@ -217,7 +222,7 @@
     if (!css){ css = document.createElement('style'); css.id = 'seitenformat'; document.head.appendChild(css); }
     css.textContent = `@page{size:${S.format === 'a4' ? '297mm 210mm' : '111mm 154mm'};margin:0}`;
 
-    const karten = liste && liste.length ? liste.map(g => ({ anrede: g.anrede, link: g.link, essen: g.essen }))
+    const karten = liste && liste.length ? liste.map(g => ({ anrede: g.anrede, link: g.link, essen: g.essen, personen: g.personen }))
       : [{ anrede: S.anrede, link: S.link, essen: S.variante === 'essen' }];
     const bogen = $('#bogen'); bogen.innerHTML = '';
     if (S.format === 'a6'){
@@ -238,7 +243,7 @@
   function leseCsv(text){
     const rows = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim()).map(l => l.split(';').map(s => s.trim()));
     const kopf = rows.shift().map(s => s.toLowerCase()), c = n => kopf.indexOf(n);
-    return rows.map(r => ({ name: r[c('name')] || '', anrede: r[c('anrede')] || '', essen: /^(ja|x|1|true)$/i.test(r[c('essen')] || ''), link: r[c('link')] || '' }));
+    return rows.map(r => ({ name: r[c('name')] || '', anrede: r[c('anrede')] || '', essen: /^(ja|x|1|true)$/i.test(r[c('essen')] || ''), link: r[c('link')] || '', personen: parseInt(r[c('personen')], 10) || 0 }));
   }
 
   $('#w-variante').value = S.variante; $('#w-format').value = S.format; $('#w-link').value = S.link;
