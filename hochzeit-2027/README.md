@@ -54,7 +54,7 @@ In der Fassung **mit Essen** kommt dazu:
 - auf der Karte im Brief die Zeile „danach Essen im Cavallino“,
 - unter „Der Tag“ der Hinweis „Für euch geht es danach weiter“,
 - vor der Zusage das Kapitel „Essen im Cavallino“ mit Kerzenlicht-Tafel, Uhrzeit, Adresse, Route und Kalender,
-- in der Zusage die Frage „Und zum Essen im Cavallino?“ mit Platz für vegetarisch, Allergien und Wünsche,
+- in der Zusage die Frage „Zum Essen im Cavallino“ mit Kästchen für Ernährung und Allergien (Liste in `dist/essen/abend.html`) und einem Feld für Hinweise,
 - „Der Abend“ in der Navigation.
 
 ## So wählt ihr aus

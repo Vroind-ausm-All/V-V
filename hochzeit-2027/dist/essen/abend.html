@@ -47,10 +47,24 @@
 </section>
 
 <fieldset data-slot="zusage" class="essen-wahl" hidden>
-  <legend>Und zum Essen im Cavallino?</legend>
-  <div class="choice" role="radiogroup" aria-label="Seid ihr beim Essen dabei?">
-    <label><input type="radio" name="essen" value="ja"><span>Wir essen mit</span></label>
+  <legend>Zum Essen im Cavallino</legend>
+  <div class="choice" role="radiogroup" aria-label="Zum Essen im Cavallino">
+    <label><input type="radio" name="essen" value="ja"><span>Wir kommen</span></label>
     <label><input type="radio" name="essen" value="nein"><span>Leider nicht</span></label>
   </div>
-  <label class="field" data-e="hinweise" hidden><span>Essen <em>vegetarisch, Allergien, Wünsche</em></span><textarea name="hinweise" rows="2"></textarea></label>
+  <div class="menue" data-e="hinweise" hidden>
+    <p class="menue-k">Damit das Menü für alle passt, kreuzt bitte an, was auf euch zutrifft.</p>
+    <fieldset class="haken">
+      <legend>Ernährung</legend>
+      <label><input type="checkbox" name="ernaehrung" value="Vegetarisch"><span>Vegetarisch</span></label>
+      <label><input type="checkbox" name="ernaehrung" value="Vegan"><span>Vegan</span></label>
+      <label><input type="checkbox" name="ernaehrung" value="Schwangerschaft"><span>Schwangerschaft</span></label>
+    </fieldset>
+    <fieldset class="haken">
+      <legend>Allergien und Unverträglichkeiten</legend>
+      <label><input type="checkbox" name="allergien" value="Gluten"><span>Gluten</span></label>
+      <label><input type="checkbox" name="allergien" value="Laktose"><span>Laktose</span></label>
+    </fieldset>
+    <label class="field"><span>Für wen gilt was und fehlt was? <em>optional</em></span><textarea name="hinweise" rows="2"></textarea></label>
+  </div>
 </fieldset>

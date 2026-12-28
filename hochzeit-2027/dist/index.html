@@ -117,8 +117,9 @@
     <p class="lede">Gebt uns bitte bis zum <span data-rsvp-bis>17. Januar 2027</span> Bescheid.</p>
     <form id="rsvp" novalidate>
       <label class="hp" aria-hidden="true">Webseite<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" placeholder="Anna und Ben" required></label>
-      <div class="choice" role="radiogroup" aria-label="Kommt ihr?">
+      <label class="field"><input type="text" name="name" autocomplete="name" placeholder="Name" aria-label="Name" required></label>
+      <p class="frage" id="frage-sekt">Zu Trauung und Sektempfang</p>
+      <div class="choice" role="radiogroup" aria-labelledby="frage-sekt">
         <label><input type="radio" name="kommt" value="ja"><span>Wir kommen</span></label>
         <label><input type="radio" name="kommt" value="nein"><span>Leider nicht</span></label>
       </div>
