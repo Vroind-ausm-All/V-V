@@ -119,16 +119,19 @@
     const name = form.name.value.trim(), kommt = form.kommt.value;
     if (!name || !kommt){ out.innerHTML = '<p class="err">Bitte Namen eintragen und Ja oder Nein wählen.</p>'; (name ? form.kommt[0] : form.name).focus(); return; }
     const essen = mitEssen && kommt === 'ja' ? form.essen.value : '';
-    if (mitEssen && kommt === 'ja' && !essen){ out.innerHTML = '<p class="err">Sagt uns bitte noch, ob ihr zum Essen bleibt.</p>'; form.essen[0].focus(); return; }
+    if (mitEssen && kommt === 'ja' && !essen){ out.innerHTML = '<p class="err">Sagt uns bitte noch, ob ihr zum Essen kommt.</p>'; form.essen[0].focus(); return; }
     const personen = kommt === 'ja' ? (parseInt(num.value, 10) || 1) : 0;
     const hinweise = essen === 'ja' ? form.hinweise.value.trim() : '';
+    // Angekreuztes zum Menü, nur wenn jemand mitisst
+    const haken = n => essen === 'ja' ? $$(`[name="${n}"]:checked`, form).map(i => i.value) : [];
+    const ernaehrung = haken('ernaehrung'), allergien = haken('allergien');
     const btn = form.querySelector('[type=submit]');
 
     /* Direkt verschicken (Cloudflare: functions/api/zusage.js → E-Mail an euch) */
     btn.disabled = true; btn.textContent = 'Wird gesendet …';
     const sent = await fetch('/api/zusage', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ k: code, name, kommt, personen, essen, hinweise,
+      body: JSON.stringify({ k: code, name, kommt, personen, essen, ernaehrung, allergien, hinweise,
         nachricht: form.nachricht.value.trim(), website: form.website.value })
     }).then(r => r.ok ? r.json() : null).then(j => !!(j && j.ok)).catch(() => false);
     btn.disabled = false; btn.textContent = 'Antworten';
@@ -145,6 +148,8 @@
     const lines = ['Zusage Hochzeit Vasco & Viktoria', '', 'Name: ' + name, 'Trauung und Sekt: ' + (kommt === 'ja' ? 'Ja' : 'Leider nicht')];
     if (kommt === 'ja') lines.push('Personen: ' + personen);
     if (essen) lines.push('Essen im Cavallino: ' + (essen === 'ja' ? 'Ja' : 'Leider nicht'));
+    if (ernaehrung.length) lines.push('Ernährung: ' + ernaehrung.join(', '));
+    if (allergien.length) lines.push('Allergien: ' + allergien.join(', '));
     if (hinweise) lines.push('Hinweise zum Essen: ' + hinweise);
     const msg = form.nachricht.value.trim();
     if (msg) lines.push('Nachricht: ' + msg);

@@ -47,10 +47,39 @@
 </section>
 
 <fieldset data-slot="zusage" class="essen-wahl" hidden>
-  <legend>Und zum Essen im Cavallino?</legend>
-  <div class="choice" role="radiogroup" aria-label="Seid ihr beim Essen dabei?">
-    <label><input type="radio" name="essen" value="ja"><span>Wir essen mit</span></label>
+  <legend>Zum Essen im Cavallino</legend>
+  <div class="choice" role="radiogroup" aria-label="Zum Essen im Cavallino">
+    <label><input type="radio" name="essen" value="ja"><span>Wir kommen</span></label>
     <label><input type="radio" name="essen" value="nein"><span>Leider nicht</span></label>
   </div>
-  <label class="field" data-e="hinweise" hidden><span>Essen <em>vegetarisch, Allergien, Wünsche</em></span><textarea name="hinweise" rows="2"></textarea></label>
+  <div class="menue" data-e="hinweise" hidden>
+    <p class="menue-k">Damit das Menü für alle passt, kreuzt bitte an, was auf euch zutrifft.</p>
+    <fieldset class="haken">
+      <legend>Ernährung</legend>
+      <label><input type="checkbox" name="ernaehrung" value="Vegetarisch"><span>Vegetarisch</span></label>
+      <label><input type="checkbox" name="ernaehrung" value="Vegan"><span>Vegan</span></label>
+      <label><input type="checkbox" name="ernaehrung" value="Kein Schweinefleisch"><span>Kein Schweinefleisch</span></label>
+      <label><input type="checkbox" name="ernaehrung" value="Kein Fisch"><span>Kein Fisch</span></label>
+      <label><input type="checkbox" name="ernaehrung" value="Kein Alkohol"><span>Kein Alkohol</span></label>
+      <label><input type="checkbox" name="ernaehrung" value="Schwangerschaft"><span>Schwangerschaft</span></label>
+      <label><input type="checkbox" name="ernaehrung" value="Kindermenü"><span>Kindermenü</span></label>
+    </fieldset>
+    <fieldset class="haken">
+      <legend>Allergien und Unverträglichkeiten</legend>
+      <label><input type="checkbox" name="allergien" value="Gluten / Zöliakie"><span>Gluten / Zöliakie</span></label>
+      <label><input type="checkbox" name="allergien" value="Laktose"><span>Laktose</span></label>
+      <label><input type="checkbox" name="allergien" value="Milcheiweiß"><span>Milcheiweiß</span></label>
+      <label><input type="checkbox" name="allergien" value="Ei"><span>Ei</span></label>
+      <label><input type="checkbox" name="allergien" value="Nüsse"><span>Nüsse</span></label>
+      <label><input type="checkbox" name="allergien" value="Erdnüsse"><span>Erdnüsse</span></label>
+      <label><input type="checkbox" name="allergien" value="Fisch"><span>Fisch</span></label>
+      <label><input type="checkbox" name="allergien" value="Krebs- und Schalentiere"><span>Krebs- und Schalentiere</span></label>
+      <label><input type="checkbox" name="allergien" value="Soja"><span>Soja</span></label>
+      <label><input type="checkbox" name="allergien" value="Sellerie"><span>Sellerie</span></label>
+      <label><input type="checkbox" name="allergien" value="Senf"><span>Senf</span></label>
+      <label><input type="checkbox" name="allergien" value="Sesam"><span>Sesam</span></label>
+      <label><input type="checkbox" name="allergien" value="Sulfite (Wein)"><span>Sulfite (Wein)</span></label>
+    </fieldset>
+    <label class="field"><span>Für wen gilt was? Fehlt etwas? <em>optional</em></span><textarea name="hinweise" rows="2"></textarea></label>
+  </div>
 </fieldset>

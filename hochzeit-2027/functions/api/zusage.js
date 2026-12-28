@@ -10,6 +10,8 @@
 import { gast, json } from '../../lib/gaeste.js';
 
 const clean = (v, n) => String(v || '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, n);
+// Angekreuztes zum Menü: höchstens 20 kurze Einträge
+const auswahl = v => (Array.isArray(v) ? v : []).slice(0, 20).map(x => clean(x, 40).replace(/\s+/g, ' ')).filter(Boolean);
 const jaNein = v => v === 'ja' ? 'ja' : v === 'nein' ? 'nein' : '';
 
 export async function onRequestPost({ request, env }){
@@ -33,6 +35,8 @@ export async function onRequestPost({ request, env }){
 
   const max = g ? Math.max(1, Math.min(8, g.personen || 1)) : 8;
   const personen = kommt === 'ja' ? Math.max(1, Math.min(max, parseInt(d.personen, 10) || 1)) : 0;
+  const ernaehrung = essen === 'ja' ? auswahl(d.ernaehrung) : [];
+  const allergien = essen === 'ja' ? auswahl(d.allergien) : [];
   const hinweise = essen === 'ja' ? clean(d.hinweise, 1000) : '';
   const nachricht = clean(d.nachricht, 2000);
 
@@ -41,6 +45,8 @@ export async function onRequestPost({ request, env }){
   const antwort = [
     `Trauung und Sektempfang: ${kommt === 'ja' ? `Ja, ${personen} ${personen === 1 ? 'Person' : 'Personen'}` : 'Kommt leider nicht'}`,
     essen ? `Essen im Cavallino: ${{ ja: 'Ja', nein: 'Nein', offen: 'keine Angabe' }[essen]}` : '',
+    ernaehrung.length ? `Ernährung: ${ernaehrung.join(', ')}` : '',
+    allergien.length ? `Allergien und Unverträglichkeiten: ${allergien.join(', ')}` : '',
     hinweise ? `Hinweise zum Essen: ${hinweise}` : '',
     nachricht ? `Nachricht: ${nachricht}` : ''
   ].filter(Boolean);
@@ -54,7 +60,7 @@ export async function onRequestPost({ request, env }){
   if (env.ZUSAGEN){
     const key = `antwort:${g ? g.code : 'ohne-code:' + Date.now()}`;
     // Ein Fehler im Speicher darf die E-Mail nicht verhindern
-    try { await env.ZUSAGEN.put(key, JSON.stringify({ code: g && g.code, name, kommt, personen, essen, hinweise, nachricht, zeit: new Date().toISOString() })); }
+    try { await env.ZUSAGEN.put(key, JSON.stringify({ code: g && g.code, name, kommt, personen, essen, ernaehrung, allergien, hinweise, nachricht, zeit: new Date().toISOString() })); }
     catch (e){ console.error('Speicher', e); }
   }
 
